@@ -790,17 +790,17 @@ svg{max-width:100%}
 <section class="fb" id="feedback"><div class="wrap">
   <div class="intro">
     <h2 style="font-size:clamp(24px,3.2vw,32px);font-weight:800">Tell me what you think</h2>
-    <p style="color:var(--dim);margin:16px 0 0;max-width:46ch;font-size:16px">If you have landed here from a role, a referral or curiosity, I would like to know what was useful and what was missing. Everything sent here reaches my inbox.</p>
+    <p style="color:var(--dim);margin:16px 0 0;max-width:46ch;font-size:16px">If you have landed here from a role, a referral or curiosity, I would like to know what was useful and what was missing. Writing here opens your email app with the message ready to send.</p>
     <p style="font-size:14.5px;margin-top:16px"><a href="mailto:pathipati.arun@gmail.com" style="color:var(--cyan)">pathipati.arun@gmail.com</a><br><a href="https://www.linkedin.com/in/arun-pathipati-03861a136" style="color:var(--cyan)">linkedin.com/in/arun-pathipati</a><br><a href="resume.pdf" style="color:var(--cyan)">R&eacute;sum&eacute; (PDF)</a></p>
   </div>
-  <form id="fbform" class="rise" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+  <form id="fbform" class="rise" action="#" method="post">
       <div class="fbrow">
         <div><label for="fbname">Name</label><input id="fbname" name="name" type="text" autocomplete="name" required></div>
         <div><label for="fbemail">Email</label><input id="fbemail" name="email" type="email" autocomplete="email" required></div>
       </div>
       <div><label for="fbrole">Company or role <span style="text-transform:none;letter-spacing:0;color:var(--dim)">(optional)</span></label><input id="fbrole" name="company" type="text" autocomplete="organization"></div>
       <div><label for="fbmsg">Message</label><textarea id="fbmsg" name="message" required placeholder="What stood out, what was missing, or what you would like to talk about."></textarea></div>
-      <button type="submit">Send feedback</button>
+      <button type="submit">Send message</button>
       <p class="fbmsg" id="fbnote"></p>
     </form>
 </div></section>
@@ -831,33 +831,38 @@ svg{max-width:100%}
   addEventListener('resize',start);start();
 })();
 
-/* ---- feedback form ----
-   Set the action on #fbform to your Formspree endpoint and this posts natively once hosted.
-   Until then (and inside the preview frame) we never claim a message was sent. */
+/* ---- contact form ----
+   No third-party service: the form composes a message and hands it to the
+   visitor's email app, with a copy-to-clipboard fallback if nothing opens.
+   To switch to a hosted form later, set the form's action to the provider
+   endpoint, add the access key as a hidden input, and delete this block. */
 (function(){
   var f=document.getElementById('fbform'), note=document.getElementById('fbnote');
   if(!f) return;
-  var configured=f.getAttribute('action').indexOf('YOUR_FORM_ID')===-1;
-  var framed=(function(){try{return window.self!==window.top;}catch(e){return true;}})();
-  function say(html){note.innerHTML=html;note.className='fbmsg show';}
+  var ADDR='pathipati.arun@gmail.com';
   f.addEventListener('submit',function(e){
-    if(configured && !framed) return;              /* let the browser post it */
     e.preventDefault();
     var d=new FormData(f),
-        body='From: '+(d.get('name')||'')+' <'+(d.get('email')||'')+'>\n'
-            +'Company: '+(d.get('company')||'—')+'\n\n'+(d.get('message')||''),
-        mail='mailto:pathipati.arun@gmail.com?subject='
-            +encodeURIComponent('Portfolio feedback from '+(d.get('name')||'a visitor'))
-            +'&body='+encodeURIComponent(body);
-    say('<b>This preview cannot send mail.</b> Your message has not been sent. '
-       +'<a href="'+mail+'">Open it in your email app</a>, or copy it below and send to '
-       +'<b>pathipati.arun@gmail.com</b>.<br><br>'
-       +'<button type="button" id="fbcopy" style="padding:9px 16px;font-size:12px">Copy message</button>');
+        name=(d.get('name')||'').trim(),
+        from=(d.get('email')||'').trim(),
+        org=(d.get('company')||'').trim(),
+        msg=(d.get('message')||'').trim(),
+        body=msg+'\n\n—\n'+name+(org?' · '+org:'')+(from?'\n'+from:''),
+        subj='Portfolio enquiry'+(name?' from '+name:''),
+        mail='mailto:'+ADDR+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+    note.innerHTML='<b>Opening your email app…</b> If nothing opened, copy the message '
+      +'and send it to <b>'+ADDR+'</b>.<br><br>'
+      +'<button type="button" id="fbcopy" style="padding:9px 16px;font-size:12px;cursor:pointer">Copy message</button> '
+      +'<a href="mailto:'+ADDR+'" style="font-size:12px;margin-left:10px">or email directly</a>';
+    note.className='fbmsg show';
     var c=document.getElementById('fbcopy');
     if(c) c.addEventListener('click',function(){
-      navigator.clipboard.writeText(body).then(function(){c.textContent='Copied';},
-        function(){c.textContent='Copy failed — select the text above';});
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(body).then(function(){c.textContent='Copied';},
+          function(){c.textContent='Press Ctrl/Cmd+C';});
+      } else { c.textContent='Press Ctrl/Cmd+C'; }
     });
+    try{ window.location.href=mail; }catch(err){}
   });
 })();
 
