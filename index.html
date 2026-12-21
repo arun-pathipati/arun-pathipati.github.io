@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arun Pathipati — Discovery to Delivery</title>
+<meta name="claude:search" content="Portfolio of Arun Kumar Pathipati, a senior business systems analyst and product owner working on banking data platforms, cloud migration and AI governance. Visitors read illustrated case studies of a bank merger migration, a legacy-to-cloud archive rebuild and GenAI agents with human-in-the-loop controls, then use a working AI governance risk assessment tool that scores a use case and returns required controls mapped to the NIST AI Risk Management Framework. Dark instrument-panel design with schematic diagrams. Similar to a technical consultant or analyst personal site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Instrument panel: deep navy ground, brass signal, schematic diagrams carry the argument. Single dark world by choice. */
+:root{--ground:#060A12;--surface:#0D1420;--raised:#16202E;--line:#1F2E42;--text:#F4F8FC;--dim:#90A4BD;--brass:#FFB340;--blue:#4F80FF;--cyan:#35D6F5;--good:#3DDC97;--warn:#FFB340;--high:#FF8A5B;--crit:#FF6B81;--grad:linear-gradient(100deg,#4F80FF,#35D6F5);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--text);font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Archivo',Helvetica,sans-serif;margin:0;text-wrap:balance;letter-spacing:-.025em}
+a{color:var(--brass)}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.eyebrow{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--brass)}
+svg{max-width:100%}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+.lift{transition:border-color .22s ease,transform .22s ease,background .22s ease}
+.lift:hover{border-color:var(--blue);transform:translateY(-3px);box-shadow:0 10px 34px -14px #4F80FF99}
+.ul{position:relative;text-decoration:none;background-image:linear-gradient(var(--brass),var(--brass));background-size:0% 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .3s ease}
+.ul:hover{background-size:100% 1px}
+/* scroll choreography — elements are fully visible at rest; the animation only runs where the browser supports scroll timelines */
+@keyframes rise{from{opacity:.0001;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes slidein{from{opacity:.0001;transform:translateX(-18px)}to{opacity:1;transform:none}}
+@supports (animation-timeline:view()){
+  .rise{animation:rise cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 0% entry 55%}
+  .rise-s{animation:slidein cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 0% entry 50%}
+}
+@media (prefers-reduced-motion:reduce){.rise,.rise-s{animation:none!important}}
+/* scroll progress */
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--grad);box-shadow:0 0 12px #4F80FF80;width:0;z-index:60;transition:width .08s linear}
+/* back to top */
+#top{position:fixed;right:22px;bottom:22px;z-index:55;width:44px;height:44px;display:grid;place-items:center;background:var(--raised);border:1px solid var(--line);color:var(--dim);text-decoration:none;opacity:0;pointer-events:none;transition:opacity .25s,border-color .2s,color .2s}
+#top.on{opacity:1;pointer-events:auto}
+#top:hover{border-color:var(--blue);color:var(--cyan);box-shadow:0 0 20px -6px #4F80FFAA}
+/* section index marks */
+.sechd .ix{font-family:'IBM Plex Mono';font-size:11.5px;letter-spacing:.18em;color:var(--brass);display:block;margin-bottom:12px}
+/* organisation header */
+.org{border-top:3px solid transparent;border-image:var(--grad) 1;padding-top:22px;margin-bottom:8px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:end}
+.org .ix{font-family:'IBM Plex Mono';font-size:11.5px;letter-spacing:.18em;color:var(--brass);display:block;margin-bottom:12px}
+.org h2{font-size:clamp(28px,4.4vw,46px);font-weight:800;line-height:1}
+.org .role{font-size:15px;color:var(--dim);margin:12px 0 0}
+.org .role b{color:var(--text);font-weight:500}
+.org .when{font-family:'IBM Plex Mono';font-size:12.5px;color:var(--dim);letter-spacing:.06em;text-align:right;white-space:nowrap}
+@media(max-width:700px){.org{grid-template-columns:1fr}.org .when{text-align:left}}
+.nav nav a.act{color:var(--cyan)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:50;background:rgba(6,10,18,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;height:62px;flex-wrap:wrap}
+.nav b{font-family:'Archivo';font-weight:800;font-size:15px}
+.nav b i{font-style:normal;color:var(--cyan)}
+.nav nav{display:flex;gap:20px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase}
+.nav nav a{color:var(--dim);text-decoration:none}
+.nav nav a:hover{color:var(--cyan)}
+@media(max-width:640px){.nav nav a:nth-child(n+4){display:none}}
+</style>
+<div id="prog"></div>
+<a href="#" id="top" aria-label="Back to top">↑</a>
+<header class="nav">
+  <div class="wrap">
+    <b>ARUN PATHIPATI<i>.</i></b>
+    <nav class="mono">
+      <a href="#work">UBS</a><a href="#abb">ABB</a><a href="#tool">Tool</a><a href="#venture">Peck Smart</a><a href="#notes">Notes</a><a href="#refs">References</a><a href="#stack">Stack</a><a href="#feedback">Feedback</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+.hero .wrap{position:relative;padding:92px 24px 76px}
+.hero h1{font-size:clamp(38px,6.6vw,78px);font-weight:800;line-height:1;max-width:19ch;margin:22px 0 0}
+.hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#4F80FF}
+.hero .lede{font-size:clamp(17px,2vw,20px);color:var(--dim);max-width:60ch;margin:26px 0 0}
+.hero .lede b{color:var(--text);font-weight:500}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-block;padding:13px 22px;font-size:13px;letter-spacing:.05em;text-decoration:none;border:1px solid var(--line);color:var(--text);transition:border-color .2s,color .2s,transform .2s,box-shadow .2s}
+.btn:hover{border-color:var(--brass);color:var(--brass)}
+.btn.fill{background:var(--grad);border-color:transparent;color:#05080F;font-weight:600;box-shadow:0 6px 26px -8px #4F80FFAA}
+.btn.fill:hover{filter:brightness(1.12);box-shadow:0 8px 32px -6px #35D6F5BB;transform:translateY(-1px)}
+</style>
+<section class="hero">
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="eyebrow mono">Business Systems Analyst &amp; Product Owner — Banking data platforms, AI governance</p>
+    <h1>Discovery to delivery, on systems that <span>cannot</span> afford to break.</h1>
+    <p class="lede">Six years taking problems from discovery to a shipped product inside regulated financial infrastructure — a legacy archive rebuilt as a <b>cloud platform I owned the roadmap for</b>, a <b>petabyte-scale migration across a bank merger</b>, and <b>GenAI agents given a control boundary</b> strict enough for compliance to sign off. I also co-founded a hardware company, so I have carried a P&amp;L as well as a backlog.</p>
+    <div class="row mono">
+      <a class="btn fill" href="#tool">Try the governance tool</a>
+      <a class="btn" href="#work">Read the case studies</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.band{border-bottom:1px solid var(--line);background:var(--surface)}
+.band .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);padding:0;max-width:1140px}
+.band .c{background:var(--surface);padding:26px 24px}
+.band b{display:block;font-family:'Archivo';font-weight:800;font-size:clamp(30px,4.4vw,48px);line-height:1;font-variant-numeric:tabular-nums;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#4F80FF}
+.band span{display:block;margin-top:10px;font-size:12.5px;color:var(--dim);line-height:1.4}
+@media(max-width:700px){.band .wrap{grid-template-columns:1fr 1fr}}
+</style>
+<section class="band">
+  <div class="wrap">
+    <div class="c"><b>$8M+</b><span>Saved, quantified with Finance and signed off</span></div>
+    <div class="c"><b>0</b><span>Audit findings across a bank-wide migration</span></div>
+    <div class="c"><b>45%</b><span>Manual QA effort removed by governed agents</span></div>
+    <div class="c"><b>99.9%</b><span>Data accuracy at petabyte scale</span></div>
+  </div>
+</section>
+
+<style>
+.sec{border-bottom:1px solid var(--line)}
+.sec .wrap{padding:70px 24px}
+.sechd{display:flex;justify-content:space-between;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+.sechd h2{font-size:clamp(26px,3.6vw,38px);font-weight:800}
+.sechd p{margin:0;color:var(--dim);font-size:15px;max-width:46ch}
+
+.case{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:start;padding:54px 0;border-top:1px solid var(--line)}
+.case:nth-child(even) .viz{order:-1}
+.case .no{font-size:11.5px;letter-spacing:.18em;color:var(--brass);margin-bottom:14px}
+.case h3{font-size:clamp(21px,2.5vw,28px);font-weight:600;line-height:1.22;margin-bottom:18px}
+.case dl{margin:0}
+.case dt{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);margin-top:20px}
+.case dd{margin:7px 0 0;color:#C4D3E5;font-size:16px;line-height:1.6}
+.case dd b{color:var(--text);font-weight:600}
+.out{margin-top:24px;padding:16px 18px;background:linear-gradient(90deg,#4F80FF14,transparent);border-left:3px solid var(--blue);font-size:15.5px}
+.viz{background:var(--surface);border:1px solid var(--line);padding:22px;position:sticky;top:80px}
+.viz figcaption{font-size:11.5px;color:var(--dim);margin-top:14px;letter-spacing:.03em;line-height:1.5}
+@media(max-width:900px){.case{grid-template-columns:1fr;gap:26px;padding:40px 0}.case:nth-child(even) .viz{order:0}.viz{position:static}}
+</style>
+<section class="sec" id="work">
+  <div class="wrap">
+    <div class="org rise">
+      <div>
+        <span class="ix">01 — Organisation</span>
+        <h2>Union Bank of Switzerland</h2>
+        <p class="role"><b>Senior Business Systems Analyst</b> — Data Archiving, Consolidation &amp; Governance · Nashville, TN</p>
+      </div>
+      <p class="when">FEB 2024 — OCT 2026</p>
+    </div>
+    <div class="sechd rise" style="margin-top:30px">
+      <h3 style="font-size:clamp(20px,2.4vw,26px);font-weight:600">Three systems, three problems</h3>
+      <p>Each diagram below is a recreated, generic version of how the problem was actually solved.</p>
+    </div>
+
+    <article class="case rise">
+      <div>
+        <p class="no mono">CASE 01 — 2025/26 — MERGER INTEGRATION</p>
+        <h3>Proving a petabyte moved intact across a legal entity boundary</h3>
+        <dl>
+          <dt>The problem</dt>
+          <dd>Two global banks merging. Archived records across four divisions had to cross between legal entities with every retention period and legal hold landing exactly where it started. You cannot eyeball a petabyte, and "it looked fine" is not an audit position.</dd>
+          <dt>The move that mattered</dt>
+          <dd>Freezing a <b>signed source baseline</b> with the data owners <em>before</em> anything shifted. Reconciliation then measured against an agreed truth rather than a live source that kept moving underneath it — which is the difference between evidence and an argument.</dd>
+          <dt>What I owned</dt>
+          <dd>Workstream lead over a <b>25-person cross-functional team</b> — requirements, system and interface analysis, migration waves, reconciliation and validation.</dd>
+        </dl>
+        <p class="out"><b>Zero audit findings.</b> 100% source-to-destination verification across every regional wave, on schedule.</p>
+      </div>
+      <figure class="viz">
+        <svg viewBox="0 0 440 290" role="img" aria-label="Diagram: source estate is frozen into a signed baseline, migrated in waves, then each wave is reconciled by row count, byte count and content digest against that baseline before the target is accepted.">
+          <defs><marker id="a1" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#35D6F5"/></marker>
+          <marker id="a2" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#FFB340"/></marker></defs>
+          <rect x="6" y="28" width="96" height="62" fill="#16202E" stroke="#1F2E42"/>
+          <text x="54" y="54" fill="#F4F8FC" font-size="11.5" font-family="IBM Plex Sans" text-anchor="middle">Source estate</text>
+          <text x="54" y="71" fill="#90A4BD" font-size="9.5" font-family="IBM Plex Mono" text-anchor="middle">4 divisions</text>
+          <rect x="6" y="110" width="96" height="52" fill="#060A12" stroke="#FFB340" stroke-dasharray="3 2"/>
+          <text x="54" y="131" fill="#FFB340" font-size="10.5" font-family="IBM Plex Mono" text-anchor="middle">SIGNED</text>
+          <text x="54" y="146" fill="#FFB340" font-size="10.5" font-family="IBM Plex Mono" text-anchor="middle">BASELINE</text>
+          <line x1="54" y1="90" x2="54" y2="107" stroke="#FFB340" stroke-width="1.4" marker-end="url(#a2)"/>
+          <g font-size="10" font-family="IBM Plex Mono" fill="#90A4BD">
+            <rect x="148" y="16" width="104" height="34" fill="#16202E" stroke="#1F2E42"/><text x="200" y="37" fill="#F4F8FC" text-anchor="middle">Wave 1 · AMER</text>
+            <rect x="148" y="60" width="104" height="34" fill="#16202E" stroke="#1F2E42"/><text x="200" y="81" fill="#F4F8FC" text-anchor="middle">Wave 2 · EMEA</text>
+            <rect x="148" y="104" width="104" height="34" fill="#16202E" stroke="#1F2E42"/><text x="200" y="125" fill="#F4F8FC" text-anchor="middle">Wave 3 · APAC</text>
+          </g>
+          <line x1="102" y1="59" x2="145" y2="35" stroke="#35D6F5" stroke-width="1.2" marker-end="url(#a1)"/>
+          <line x1="102" y1="59" x2="145" y2="77" stroke="#35D6F5" stroke-width="1.2" marker-end="url(#a1)"/>
+          <line x1="102" y1="59" x2="145" y2="118" stroke="#35D6F5" stroke-width="1.2" marker-end="url(#a1)"/>
+          <rect x="148" y="162" width="104" height="104" fill="#0D1420" stroke="#FFB340"/>
+          <text x="200" y="182" fill="#FFB340" font-size="10" font-family="IBM Plex Mono" text-anchor="middle">RECONCILE</text>
+          <g font-size="9.5" font-family="IBM Plex Mono" fill="#C4D3E5" text-anchor="middle">
+            <text x="200" y="202">row counts</text><text x="200" y="219">byte counts</text><text x="200" y="236">content digest</text><text x="200" y="253">hold + retention</text>
+          </g>
+          <line x1="200" y1="140" x2="200" y2="159" stroke="#FFB340" stroke-width="1.4" marker-end="url(#a2)"/>
+          <line x1="104" y1="136" x2="104" y2="214" stroke="#FFB340" stroke-width="1" stroke-dasharray="2 3"/>
+          <line x1="104" y1="214" x2="145" y2="214" stroke="#FFB340" stroke-width="1" stroke-dasharray="2 3" marker-end="url(#a2)"/>
+          <rect x="298" y="104" width="136" height="80" fill="#16202E" stroke="#3DDC97"/>
+          <text x="366" y="133" fill="#F4F8FC" font-size="11.5" font-family="IBM Plex Sans" text-anchor="middle">Accepted target</text>
+          <text x="366" y="152" fill="#3DDC97" font-size="9.5" font-family="IBM Plex Mono" text-anchor="middle">verified 100%</text>
+          <text x="366" y="168" fill="#90A4BD" font-size="9.5" font-family="IBM Plex Mono" text-anchor="middle">holds preserved</text>
+          <line x1="252" y1="214" x2="276" y2="214" stroke="#3DDC97" stroke-width="1.4"/>
+          <line x1="276" y1="214" x2="276" y2="144" stroke="#3DDC97" stroke-width="1.4"/>
+          <line x1="276" y1="144" x2="295" y2="144" stroke="#3DDC97" stroke-width="1.4" marker-end="url(#a1)"/>
+          <text x="366" y="214" fill="#90A4BD" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">a wave is accepted only</text>
+          <text x="366" y="228" fill="#90A4BD" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">once it reconciles</text>
+        </svg>
+        <figcaption>Nothing is accepted on arrival. A wave counts as migrated only when it reconciles against the frozen baseline on all four checks.</figcaption>
+      </figure>
+    </article>
+
+    <article class="case rise">
+      <div>
+        <p class="no mono">CASE 02 — 2024/26 — PLATFORM REBUILD</p>
+        <h3>Retiring a legacy archive without losing the ability to read it in 2035</h3>
+        <dl>
+          <dt>The problem</dt>
+          <dd>A Unix/CMOD platform held decades of regulatory and trading records and had stopped scaling. The trap in any archive migration is optimising for the move and discovering years later that nobody can read what was moved.</dd>
+          <dt>The move that mattered</dt>
+          <dd>Open, self-describing formats over anything proprietary; a <b>schema version map</b> travelling with the data because the schema drifted across the retention period; and <b>retrieval proven end to end before a single legacy system was switched off</b>.</dd>
+          <dt>What I owned</dt>
+          <dd>Business and systems analysis end to end on <b>Azure and Databricks</b> — system requirements, technical specifications and system design with engineering — plus the bank-wide appraisal framework built with Finance, Risk and Compliance.</dd>
+        </dl>
+        <p class="out"><b>100% audit retrieval success</b> across all retained records, and <b>$8M+ in savings</b> at 99.9% data accuracy.</p>
+      </div>
+      <figure class="viz">
+        <svg viewBox="0 0 440 290" role="img" aria-label="Diagram: a legacy on-premise archive is migrated to cloud object storage in open formats with a schema version map and immutability, and retrieval is proven before decommissioning.">
+          <rect x="8" y="30" width="118" height="150" fill="#16202E" stroke="#1F2E42"/>
+          <text x="67" y="52" fill="#90A4BD" font-size="9.5" font-family="IBM Plex Mono" text-anchor="middle">LEGACY</text>
+          <text x="67" y="76" fill="#F4F8FC" font-size="12" font-family="IBM Plex Sans" text-anchor="middle">Unix / CMOD</text>
+          <g font-size="9.5" font-family="IBM Plex Mono" fill="#90A4BD" text-anchor="middle">
+            <text x="67" y="102">on-premise</text><text x="67" y="120">decades of records</text><text x="67" y="138">schema drift</text><text x="67" y="156">no headroom</text>
+          </g>
+          <path d="M132,105 L172,105" stroke="#FFB340" stroke-width="1.6" marker-end="url(#a2)"/>
+          <rect x="178" y="16" width="118" height="42" fill="#0D1420" stroke="#FFB340"/>
+          <text x="237" y="33" fill="#FFB340" font-size="9.5" font-family="IBM Plex Mono" text-anchor="middle">OPEN FORMAT</text>
+          <text x="237" y="48" fill="#C4D3E5" font-size="9.5" font-family="IBM Plex Mono" text-anchor="middle">readable in yr 10</text>
+          <rect x="178" y="66" width="118" height="42" fill="#0D1420" stroke="#FFB340"/>
+          <text x="237" y="83" fill="#FFB340" font-size="9.5" font-family="IBM Plex Mono" text-anchor="middle">SCHEMA MAP</text>
+          <text x="237" y="98" fill="#C4D3E5" font-size="9.5" font-family="IBM Plex Mono" text-anchor="middle">version per era</text>
+          <rect x="178" y="116" width="118" height="42" fill="#0D1420" stroke="#FFB340"/>
+          <text x="237" y="133" fill="#FFB340" font-size="9.5" font-family="IBM Plex Mono" text-anchor="middle">IMMUTABILITY</text>
+          <text x="237" y="148" fill="#C4D3E5" font-size="9.5" font-family="IBM Plex Mono" text-anchor="middle">WORM + hold</text>
+          <rect x="178" y="166" width="118" height="42" fill="#0D1420" stroke="#3DDC97"/>
+          <text x="237" y="183" fill="#3DDC97" font-size="9.5" font-family="IBM Plex Mono" text-anchor="middle">RETRIEVAL TEST</text>
+          <text x="237" y="198" fill="#C4D3E5" font-size="9.5" font-family="IBM Plex Mono" text-anchor="middle">before shutdown</text>
+          <path d="M302,112 L336,112" stroke="#35D6F5" stroke-width="1.6" marker-end="url(#a1)"/>
+          <rect x="342" y="62" width="92" height="100" fill="#16202E" stroke="#35D6F5"/>
+          <text x="388" y="88" fill="#35D6F5" font-size="9.5" font-family="IBM Plex Mono" text-anchor="middle">CLOUD</text>
+          <text x="388" y="110" fill="#F4F8FC" font-size="11.5" font-family="IBM Plex Sans" text-anchor="middle">Azure +</text>
+          <text x="388" y="126" fill="#F4F8FC" font-size="11.5" font-family="IBM Plex Sans" text-anchor="middle">Databricks</text>
+          <text x="388" y="146" fill="#90A4BD" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">tiered by SLA</text>
+          <path d="M237,208 L237,236 L67,236 L67,184" stroke="#3DDC97" stroke-width="1.3" fill="none" stroke-dasharray="3 3" marker-end="url(#a1)"/>
+          <text x="152" y="252" fill="#3DDC97" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">decommission only after retrieval passes</text>
+        </svg>
+        <figcaption>The decommission gate is the whole design. Legacy stays alive until retrieval is demonstrated against the new platform.</figcaption>
+      </figure>
+    </article>
+
+    <article class="case rise">
+      <div>
+        <p class="no mono">CASE 03 — 2025/26 — AI GOVERNANCE</p>
+        <h3>Automating QA on records an AI is not permitted to read</h3>
+        <dl>
+          <dt>The problem</dt>
+          <dd>Quality assurance on archived records was manual and inconsistent. The records carry client-identifying data, so you cannot simply point a language model at them. The interesting problem was never the automation — it was the control boundary.</dd>
+          <dt>The move that mattered</dt>
+          <dd>Partitioning <b>non-client-identifying data</b> away from confidential records so models could run without breaching data protection, then defining what the agent may do unattended and where a <b>named human</b> takes over. Confidence below threshold is an escalation, not a decision.</dd>
+          <dt>What I owned</dt>
+          <dd>Business rules, data-quality criteria, guardrails, prompt and context design, exception handling, and the approval conditions each use case had to satisfy before it shipped. Azure OpenAI inside scheduled Databricks pipelines.</dd>
+        </dl>
+        <p class="out"><b>45% of manual QA effort removed</b> — and automation released that compliance had previously blocked outright.</p>
+      </div>
+      <figure class="viz">
+        <svg viewBox="0 0 440 290" role="img" aria-label="Diagram: incoming records are split into client-identifying data which never reaches the model, and non-identifying data which the agent processes. High confidence results are auto-actioned, low confidence results escalate to a named analyst. Everything is logged.">
+          <rect x="8" y="12" width="110" height="44" fill="#16202E" stroke="#1F2E42"/>
+          <text x="63" y="32" fill="#F4F8FC" font-size="11.5" font-family="IBM Plex Sans" text-anchor="middle">Archived records</text>
+          <text x="63" y="47" fill="#90A4BD" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">mixed sensitivity</text>
+          <path d="M63,56 L63,74" stroke="#90A4BD" stroke-width="1.3"/>
+          <path d="M63,74 L24,74 L24,92" stroke="#FF6B81" stroke-width="1.3"/>
+          <path d="M63,74 L140,74 L140,92" stroke="#35D6F5" stroke-width="1.3" marker-end="url(#a1)"/>
+          <rect x="8" y="94" width="94" height="56" fill="#1C1322" stroke="#FF6B81"/>
+          <text x="55" y="114" fill="#FF6B81" font-size="9.5" font-family="IBM Plex Mono" text-anchor="middle">CID</text>
+          <text x="55" y="130" fill="#C4D3E5" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">never reaches</text>
+          <text x="55" y="143" fill="#C4D3E5" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">the model</text>
+          <rect x="98" y="94" width="84" height="56" fill="#0D1420" stroke="#35D6F5"/>
+          <text x="140" y="114" fill="#35D6F5" font-size="9.5" font-family="IBM Plex Mono" text-anchor="middle">NON-CID</text>
+          <text x="140" y="132" fill="#C4D3E5" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">cleared for</text>
+          <text x="140" y="144" fill="#C4D3E5" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">processing</text>
+          <path d="M182,122 L208,122" stroke="#35D6F5" stroke-width="1.4" marker-end="url(#a1)"/>
+          <rect x="212" y="84" width="112" height="76" fill="#0D1420" stroke="#FFB340" stroke-width="1.5"/>
+          <text x="268" y="104" fill="#FFB340" font-size="10" font-family="IBM Plex Mono" text-anchor="middle">GOVERNED AGENT</text>
+          <g font-size="9" font-family="IBM Plex Mono" fill="#C4D3E5" text-anchor="middle">
+            <text x="268" y="122">business rules</text><text x="268" y="136">quality criteria</text><text x="268" y="150">confidence threshold</text>
+          </g>
+          <path d="M324,104 L354,104" stroke="#3DDC97" stroke-width="1.4" marker-end="url(#a1)"/>
+          <path d="M324,142 L354,142" stroke="#FFB340" stroke-width="1.4" marker-end="url(#a2)"/>
+          <rect x="358" y="82" width="76" height="44" fill="#16202E" stroke="#3DDC97"/>
+          <text x="396" y="100" fill="#3DDC97" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">PASS</text>
+          <text x="396" y="115" fill="#C4D3E5" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">auto-actioned</text>
+          <rect x="358" y="130" width="76" height="52" fill="#16202E" stroke="#FFB340"/>
+          <text x="396" y="148" fill="#FFB340" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">UNCERTAIN</text>
+          <text x="396" y="163" fill="#C4D3E5" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">named analyst</text>
+          <text x="396" y="176" fill="#C4D3E5" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">decides</text>
+          <rect x="98" y="212" width="336" height="40" fill="#060A12" stroke="#1F2E42" stroke-dasharray="3 3"/>
+          <text x="266" y="231" fill="#90A4BD" font-size="9.5" font-family="IBM Plex Mono" text-anchor="middle">every decision, override and escalation logged — the audit trail is the deliverable</text>
+          <text x="266" y="245" fill="#90A4BD" font-size="9.5" font-family="IBM Plex Mono" text-anchor="middle">the agent never widens its own boundary</text>
+          <path d="M268,160 L268,209" stroke="#1F2E42" stroke-width="1.2" stroke-dasharray="2 3"/>
+        </svg>
+        <figcaption>The partition is upstream of the model, not a prompt instruction. An agent cannot leak data it was never given.</figcaption>
+      </figure>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="abb">
+  <div class="wrap">
+    <div class="org rise">
+      <div>
+        <span class="ix">02 — Organisation</span>
+        <h2>ABB</h2>
+        <p class="role"><b>Business Analyst &amp; Developer — PLM</b> · via Tata Consultancy Services · Bangalore, India</p>
+      </div>
+      <p class="when">JAN 2019 — AUG 2022</p>
+    </div>
+
+    <div class="band" style="border:none;background:none;margin-top:30px">
+      <div class="wrap" style="padding:0;max-width:none">
+        <div class="c"><b>5</b><span>Production-line systems integrated</span></div>
+        <div class="c"><b>15</b><span>Production servers supported</span></div>
+        <div class="c"><b>40%</b><span>Faster SQL after tuning</span></div>
+        <div class="c"><b>$90K</b><span>Saved annually from fewer incidents</span></div>
+      </div>
+    </div>
+
+    <article class="case rise" style="border-top:none">
+      <div>
+        <p class="no mono">GLOBAL PLM PROGRAMME</p>
+        <h3>Making one product definition true across five plants and three systems</h3>
+        <dl>
+          <dt>The problem</dt>
+          <dd>ABB designs in one place and builds in several. The bill of materials written by engineering had to arrive intact in SAP for procurement and in AutoCAD for the shop floor, across five production lines and regional Teamcenter instances that did not naturally agree with each other.</dd>
+          <dt>The move that mattered</dt>
+          <dd>Treating the <b>BOM structure as the contract</b> rather than the transfer as the problem. Once the structure and its workflow states were agreed with engineering, manufacturing and quality, the cross-site synchronisation stopped being a recurring argument and became a defined interface.</dd>
+          <dt>What I owned</dt>
+          <dd>BRD/FRD requirements from engineering, manufacturing and quality · requirement workshops, use case models and as-is / to-be flows in Visio · gap analysis into Teamcenter configuration, workflow and <b>interface requirements</b> · then the build itself in <b>C++, Java and Teamcenter APIs</b>, SVN release packaging, unit, integration and regression testing, and UAT with business users.</dd>
+        </dl>
+        <p class="out">Second-level support across <b>15 production servers</b> on live bridge calls cut disruptions <b>30%</b> and saved <b>$90K a year</b>. Query tuning with the DBA team made the reporting layer <b>40% faster</b>.</p>
+      </div>
+      <figure class="viz">
+        <svg viewBox="0 0 440 280" role="img" aria-label="Diagram: engineering authors a BOM in Teamcenter PLM; an agreed structure and workflow state is the contract; it is then transferred to SAP ERP for procurement, AutoCAD for the shop floor, and synchronised across regional Teamcenter instances serving five production lines.">
+          <rect x="6" y="100" width="104" height="66" fill="#16202E" stroke="#1F2E42"/>
+          <text x="58" y="126" fill="#F4F8FC" font-size="11.5" font-family="IBM Plex Sans" text-anchor="middle">Engineering</text>
+          <text x="58" y="144" fill="#90A4BD" font-size="9.5" font-family="IBM Plex Mono" text-anchor="middle">authors the BOM</text>
+          <path d="M110,133 L140,133" stroke="#FFB340" stroke-width="1.5" marker-end="url(#a2)"/>
+          <rect x="144" y="86" width="116" height="94" fill="#0D1420" stroke="#FFB340" stroke-width="1.5"/>
+          <text x="202" y="108" fill="#FFB340" font-size="10" font-family="IBM Plex Mono" text-anchor="middle">TEAMCENTER PLM</text>
+          <g font-size="9.5" font-family="IBM Plex Mono" fill="#C4D3E5" text-anchor="middle">
+            <text x="202" y="128">BOM structure</text><text x="202" y="144">workflow states</text><text x="202" y="160">= the contract</text>
+          </g>
+          <path d="M260,104 L300,70" stroke="#35D6F5" stroke-width="1.3" marker-end="url(#a1)"/>
+          <path d="M260,133 L300,133" stroke="#35D6F5" stroke-width="1.3" marker-end="url(#a1)"/>
+          <path d="M260,162 L300,196" stroke="#35D6F5" stroke-width="1.3" marker-end="url(#a1)"/>
+          <rect x="304" y="44" width="130" height="46" fill="#16202E" stroke="#35D6F5"/>
+          <text x="369" y="64" fill="#F4F8FC" font-size="11" font-family="IBM Plex Sans" text-anchor="middle">SAP ERP</text>
+          <text x="369" y="80" fill="#90A4BD" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">procurement</text>
+          <rect x="304" y="110" width="130" height="46" fill="#16202E" stroke="#35D6F5"/>
+          <text x="369" y="130" fill="#F4F8FC" font-size="11" font-family="IBM Plex Sans" text-anchor="middle">AutoCAD</text>
+          <text x="369" y="146" fill="#90A4BD" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">shop floor</text>
+          <rect x="304" y="176" width="130" height="58" fill="#16202E" stroke="#3DDC97"/>
+          <text x="369" y="196" fill="#F4F8FC" font-size="11" font-family="IBM Plex Sans" text-anchor="middle">Regional instances</text>
+          <text x="369" y="212" fill="#3DDC97" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">cross-site sync</text>
+          <text x="369" y="226" fill="#90A4BD" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">5 production lines</text>
+          <rect x="6" y="196" width="254" height="40" fill="#060A12" stroke="#1F2E42" stroke-dasharray="3 3"/>
+          <text x="133" y="214" fill="#90A4BD" font-size="9.5" font-family="IBM Plex Mono" text-anchor="middle">agree the structure once with engineering,</text>
+          <text x="133" y="228" fill="#90A4BD" font-size="9.5" font-family="IBM Plex Mono" text-anchor="middle">manufacturing and quality — then it is an interface</text>
+        </svg>
+        <figcaption>Transfers stop failing when the structure is agreed up front. The integration was never the hard part; the definition was.</figcaption>
+      </figure>
+    </article>
+
+    <div class="mini rise" style="grid-template-columns:1fr 1fr 1fr;margin-top:12px">
+      <div class="lift"><h4>Reporting &amp; KPIs</h4><p>Built the Excel forecasting models and Power BI dashboards for production throughput and management metrics, replacing spreadsheets that were being compiled by hand every week.</p><i class="mono">Advanced Excel · Power BI · SQL</i></div>
+      <div class="lift"><h4>Automation &amp; process</h4><p>Automated recurring manual tasks across the PLM estate and redesigned the processes around them rather than only the systems.</p><i class="mono">Lean Six Sigma Green Belt</i></div>
+      <div class="lift"><h4>Intern — 2019/20</h4><p>Owned the requirements traceability matrix for the programme, validated and cleansed legacy part and BOM master data before migration, and wrote the user guides and SOPs engineering users were onboarded with.</p><i class="mono">Traceability · data quality · documentation</i></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.tool{background:var(--surface);border-bottom:1px solid var(--line)}
+.tool .wrap{padding:70px 24px}
+.toolgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:38px;margin-top:34px;align-items:start}
+fieldset{border:1px solid var(--line);background:var(--ground);padding:18px 18px 20px;margin:0 0 14px}
+legend{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);padding:0 8px}
+.opts{display:grid;gap:7px}
+.opt{display:flex;gap:11px;align-items:flex-start;padding:9px 11px;border:1px solid transparent;cursor:pointer;font-size:14.5px;line-height:1.4}
+.opt:hover{border-color:var(--line);background:var(--raised)}
+.opt input{margin:3px 0 0;accent-color:var(--brass);flex:none}
+.opt span i{display:block;font-style:normal;font-size:12px;color:var(--dim);margin-top:2px}
+.opt:has(input:checked){border-color:var(--brass);background:#121B33}
+.panel{border:1px solid var(--line);background:var(--ground);position:sticky;top:80px}
+.tier{padding:22px;border-bottom:1px solid var(--line)}
+.tier small{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:9px}
+.tier b{font-family:'Archivo';font-weight:800;font-size:34px;letter-spacing:-.02em;display:block;line-height:1}
+.tier p{margin:11px 0 0;font-size:14px;color:var(--dim);line-height:1.5}
+.meter{height:5px;background:var(--raised);margin-top:16px;display:flex;gap:2px}
+.meter i{flex:1;background:var(--raised)}
+.meter i.on{background:currentColor}
+.ctrls{padding:20px 22px 24px}
+.ctrls h4{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);font-family:'IBM Plex Mono';font-weight:500;margin-bottom:12px}
+.ctrls ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.ctrls li{font-size:14px;line-height:1.45;padding-left:20px;position:relative;color:#C4D3E5}
+.ctrls li::before{content:"";position:absolute;left:0;top:7px;width:7px;height:7px;background:var(--brass)}
+.nist{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);display:flex;gap:7px;flex-wrap:wrap}
+.nist em{font-style:normal;font-size:11px;letter-spacing:.09em;padding:5px 10px;border:1px solid var(--line);color:var(--dim)}
+.nist em.on{border-color:var(--brass);color:var(--brass)}
+.note{margin-top:18px;font-size:12.5px;color:var(--dim);max-width:62ch;line-height:1.55}
+@media(max-width:900px){.toolgrid{grid-template-columns:1fr}.panel{position:static}}
+</style>
+<section class="tool" id="tool">
+  <div class="wrap">
+    <div class="sechd rise">
+      <h2><span class="ix">04 — Working tool</span>AI use-case risk assessment</h2>
+      <p>A working version of the intake triage I built at the bank, rebuilt generically. Answer four questions and it returns a risk tier, the controls that tier requires, and which NIST AI RMF functions are engaged.</p>
+    </div>
+    <div class="toolgrid rise">
+      <form id="f">
+        <fieldset><legend>Data the system touches</legend><div class="opts">
+          <label class="opt"><input type="radio" name="data" value="1" checked><span>Public or synthetic<i>Nothing proprietary or personal</i></span></label>
+          <label class="opt"><input type="radio" name="data" value="2"><span>Internal business data<i>Non-personal, not externally sensitive</i></span></label>
+          <label class="opt"><input type="radio" name="data" value="3"><span>Confidential or commercially sensitive<i>Would damage the business if exposed</i></span></label>
+          <label class="opt"><input type="radio" name="data" value="4"><span>Personal, client-identifying or regulated<i>PII, CID, health or financial records</i></span></label>
+        </div></fieldset>
+        <fieldset><legend>How much the system acts on its own</legend><div class="opts">
+          <label class="opt"><input type="radio" name="auto" value="1" checked><span>Drafts or suggests only<i>A human does everything that counts</i></span></label>
+          <label class="opt"><input type="radio" name="auto" value="2"><span>Acts after explicit approval<i>Each action is approved before it happens</i></span></label>
+          <label class="opt"><input type="radio" name="auto" value="3"><span>Acts, reversible afterwards<i>Human can unwind it later</i></span></label>
+          <label class="opt"><input type="radio" name="auto" value="4"><span>Acts autonomously, hard to reverse<i>No practical undo</i></span></label>
+        </div></fieldset>
+        <fieldset><legend>Who feels it if it goes wrong</legend><div class="opts">
+          <label class="opt"><input type="radio" name="impact" value="1" checked><span>Internal efficiency only<i>Wasted time, nothing more</i></span></label>
+          <label class="opt"><input type="radio" name="impact" value="2"><span>Employees<i>Affects how colleagues work or are assessed</i></span></label>
+          <label class="opt"><input type="radio" name="impact" value="3"><span>Customers<i>Reaches people outside the organisation</i></span></label>
+          <label class="opt"><input type="radio" name="impact" value="4"><span>Regulatory, legal or financial outcomes<i>Reportable, auditable or contestable</i></span></label>
+        </div></fieldset>
+        <fieldset><legend>Can you explain any single output</legend><div class="opts">
+          <label class="opt"><input type="radio" name="expl" value="1" checked><span>Fully traceable<i>Deterministic rules, inputs retained</i></span></label>
+          <label class="opt"><input type="radio" name="expl" value="2"><span>Mostly<i>Reasoning captured, reproducible in practice</i></span></label>
+          <label class="opt"><input type="radio" name="expl" value="3"><span>Partially<i>Output logged, reasoning not reliably recoverable</i></span></label>
+          <label class="opt"><input type="radio" name="expl" value="4"><span>Not really<i>Cannot reconstruct why it said that</i></span></label>
+        </div></fieldset>
+      </form>
+      <aside class="panel">
+        <div class="tier" id="tier">
+          <small class="mono">Assessed risk tier</small>
+          <b id="tname">Low</b>
+          <p id="tdesc">Light-touch governance. Register it, name an owner, keep logs.</p>
+          <div class="meter" id="meter"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="ctrls">
+          <h4>Controls required before go-live</h4>
+          <ul id="clist"></ul>
+          <div class="nist" id="nist">
+            <em data-k="GOVERN">GOVERN</em><em data-k="MAP">MAP</em><em data-k="MEASURE">MEASURE</em><em data-k="MANAGE">MANAGE</em>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <p class="note">Illustrative triage logic, written by me for this page — not any employer's framework or data. Real intake processes add legal review, procurement and model-specific testing. The point of a tool like this is that it makes governance a conversation with the business rather than a gate they discover at the end.</p>
+  </div>
+</section>
+
+<style>
+.po{border-bottom:1px solid var(--line);background:var(--surface)}
+.po .wrap{padding:64px 24px}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:28px}
+.pcell{background:var(--ground);padding:24px 22px}
+.pcell h4{font-family:'Archivo';font-size:17px;font-weight:600;margin-bottom:11px;line-height:1.25}
+.pcell p{margin:0;font-size:14.5px;line-height:1.55;color:#C4D3E5}
+.pcell i{font-style:normal;display:block;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:11.5px;letter-spacing:.04em;color:var(--brass);line-height:1.5}
+@media(max-width:940px){.pgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.pgrid{grid-template-columns:1fr}}
+</style>
+<section class="po">
+  <div class="wrap">
+    <div class="sechd rise">
+      <h3 style="font-size:clamp(20px,2.4vw,26px);font-weight:600"><span class="ix mono" style="display:block;font-size:11.5px;letter-spacing:.18em;color:var(--brass);margin-bottom:12px">UBS — PRODUCT OWNERSHIP</span>The product side of the same work</h3>
+      <p>Owning a platform is not only analysis. It is deciding what gets built, in what order, and defending that to people who wanted something else.</p>
+    </div>
+    <div class="pgrid rise">
+      <div class="pcell lift">
+        <h4>Discovery</h4>
+        <p>Profiled the real estate before proposing anything — how the data actually sat, how teams actually onboarded, and which constraint nobody had written down. Ran requirement workshops across four divisions to get to the problem rather than the requested feature.</p>
+        <i class="mono">100+ application teams engaged</i>
+      </div>
+      <div class="pcell lift">
+        <h4>Roadmap &amp; backlog</h4>
+        <p>Owned the archiving platform's roadmap and backlog — turning retrospectives, incidents and stakeholder pressure into sprint-ready user stories with acceptance criteria engineering could build from without a second conversation.</p>
+        <i class="mono">Agile delivery with engineering</i>
+      </div>
+      <div class="pcell lift">
+        <h4>Prioritisation</h4>
+        <p>Built the bank-wide appraisal framework with Finance, Risk and Compliance to decide what was worth retaining and what to retire. Prioritisation here meant saying no to internal customers with a defensible reason, not a backlog score.</p>
+        <i class="mono">$8M+ justified and signed off</i>
+      </div>
+      <div class="pcell lift">
+        <h4>Adoption &amp; outcomes</h4>
+        <p>Shipped a self-serve onboarding product, then measured whether teams actually used it — tracking delivery velocity, manual effort and cost per onboarded application, and trained the analyst team so adoption survived handover.</p>
+        <i class="mono">50% faster · 70% less manual effort</i>
+      </div>
+    </div>
+    <div class="mini rise" style="margin-top:28px;grid-template-columns:1fr 1fr">
+      <div class="lift"><h4>Self-serve data onboarding</h4><p>Turned a manual, configuration-heavy intake into a self-serve platform across 100+ applications, with retention codes and archival zones agreed per application team.</p><i class="mono">40% infra cost cut · $2M+ · 50% faster</i></div>
+      <div class="lift"><h4>Data governance framework</h4><p>Classification rules, retention and encryption standards, the RBAC model and regional data-residency policy applied bank-wide, with the review templates behind them.</p><i class="mono">100% compliance · zero violations</i></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.two{border-bottom:1px solid var(--line)}
+.two .wrap{padding:66px 24px;display:grid;grid-template-columns:1fr 1fr;gap:46px}
+.two h3{font-size:clamp(21px,2.5vw,27px);font-weight:600;margin-bottom:16px}
+.two p{color:#C4D3E5;margin:0 0 15px;font-size:16px}
+.two p:last-of-type{margin-bottom:0}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.chips span{font-size:12px;padding:6px 11px;border:1px solid var(--line);color:var(--dim)}
+.mini{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+.mini div{background:var(--surface);padding:17px 18px}
+.mini h4{font-size:16px;font-weight:600;margin-bottom:7px}
+.mini p{font-size:14.5px;color:var(--dim);margin:0;line-height:1.5}
+.mini i{font-style:normal;display:block;margin-top:10px;font-size:11.5px;letter-spacing:.04em;color:var(--brass)}
+.two h2{font-size:clamp(26px,3.6vw,38px);font-weight:800;margin-bottom:16px}
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:26px}
+.vcell{background:var(--ground);padding:20px}
+.vcell h4{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);font-family:'IBM Plex Mono';font-weight:500;margin-bottom:13px}
+.vcell ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.vcell li{font-size:14.5px;line-height:1.5;color:#C4D3E5;padding-left:17px;position:relative}
+.vcell li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;background:var(--brass)}
+.vcell.hard li::before{background:var(--high)}
+.vcell.hard h4{color:var(--high)}
+.vnums{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:26px}
+.vnums div{background:var(--surface);padding:18px 16px}
+.vnums b{display:block;font-family:'Archivo';font-weight:800;font-size:clamp(20px,2.6vw,28px);color:var(--brass);line-height:1;font-variant-numeric:tabular-nums}
+.vnums span{display:block;margin-top:8px;font-size:11.5px;color:var(--dim);line-height:1.35}
+@media(max-width:860px){.two .wrap{grid-template-columns:1fr;gap:34px}.vgrid{grid-template-columns:1fr}.vnums{grid-template-columns:1fr 1fr}}
+</style>
+<section class="two" id="venture">
+  <div class="wrap" style="display:block">
+    <div class="org rise" style="margin-bottom:26px">
+      <div>
+        <span class="ix">03 — Organisation</span>
+        <h2>Peck Smart</h2>
+        <p class="role"><b>Co-founder</b> — home automation: switchboards, sensors, lighting, home theatre, equipment rental · Hyderabad, India</p>
+      </div>
+      <p class="when">2020 — 2022</p>
+    </div>
+    <h3 style="font-family:'Archivo';font-size:clamp(20px,2.6vw,28px);font-weight:600;max-width:24ch;margin-bottom:18px">I co-founded a smart-home company and learned what a P&amp;L feels like</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:46px" class="vtop">
+      <div>
+        <p>Peck Smart installed smart switchboards, sensors, lighting and home-theatre systems in Hyderabad, and rented equipment to customers who wanted the experience before the commitment. Two founders, imported components, and a category most of our customers had never bought before.</p>
+        <p>I ran the commercial side end to end: sourcing suppliers and negotiating minimum order quantities, forecasting demand against the installation pipeline, planning inventory against the cash we actually had, clearing freight and customs, and then building the demand to meet it — SEO, paid search, social and email, plus A/B testing on the site to work out why people enquired but didn't book.</p>
+      </div>
+      <div>
+        <p>It started in 2020, which meant every assumption about lead times was wrong within a month. Suppliers went dark, freight costs tripled, and the only way through was planning in scenarios rather than in numbers.</p>
+        <p>The thing a startup teaches you that a bank cannot: at this scale a forecast error shows up in cash the same week. Nobody absorbs it for you and nobody else picks it up. I have carried that into every enterprise estimate I have given since.</p>
+      </div>
+    </div>
+
+    <div class="vnums rise">
+      <div><b>60+</b><span>Installations delivered to paying customers</span></div>
+      <div><b>40+</b><span>Component lines sourced and stocked</span></div>
+      <div><b>1,000+</b><span>Customer responses and enquiries analysed</span></div>
+      <div><b>Breakeven</b><span>Reached on unit margin at pilot scale</span></div>
+    </div>
+
+    <div class="vgrid rise">
+      <div class="vcell lift">
+        <h4>What I owned</h4>
+        <ul>
+          <li>Supplier sourcing and negotiation — unit pricing, MOQs, lead times</li>
+          <li>Demand forecasting against the installation pipeline, and inventory planned against working capital</li>
+          <li>Freight, import and customs clearance through to fulfilment</li>
+          <li>Digital marketing end to end — SEO, PPC, social and email</li>
+          <li>Reporting: a standard library of KPI reports on a fixed production schedule</li>
+          <li>Documentation of every process and procedure change, and quality checks on installs</li>
+        </ul>
+      </div>
+      <div class="vcell lift">
+        <h4>What came of it</h4>
+        <ul>
+          <li>Took the business from prototype to paying customers and <b>reached breakeven on unit margin</b></li>
+          <li>Analysed <b>1,000+ customer responses and enquiries</b> to find where demand actually came from, and moved spend onto the two channels that converted</li>
+          <li>Ran <b>A/B tests on the site</b> and traced the drop-off to an enquiry form that asked for too much too early — fixing it lifted booked consultations</li>
+          <li>Cut landed unit cost through renegotiated MOQs and consolidated shipments</li>
+          <li>Mentored and quality-checked the install team so standards survived growth</li>
+        </ul>
+      </div>
+      <div class="vcell hard lift">
+        <h4>The hard parts</h4>
+        <ul>
+          <li><b>MOQ against cash.</b> Supplier minimums rarely matched real demand, so every order was a forecast priced in working capital we could not get back</li>
+          <li><b>Eight-week import lead times</b> against customers who wanted a date this month — committing before demand was visible</li>
+          <li><b>Launching into 2020.</b> Supply chains closed with no notice; we replanned in scenarios rather than forecasts</li>
+          <li><b>Selling a category people did not know they wanted.</b> We competed on trust and installation quality, not on price — a slower route, but the only defensible one</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<style>
+.notes{border-bottom:1px solid var(--line);background:var(--surface)}
+.notes .wrap{padding:70px 24px}
+.ngrid{display:grid;grid-template-columns:1fr;gap:44px;margin-top:32px;align-items:start}
+.post{border-top:1px solid var(--line);padding:24px 0}
+.post:first-child{border-top:none;padding-top:4px}
+.post summary{list-style:none;cursor:pointer}
+.post summary::-webkit-details-marker{display:none}
+.post .date{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);margin-bottom:10px}
+.post h3{font-size:clamp(19px,2.2vw,24px);font-weight:600;line-height:1.25;margin-bottom:12px;transition:color .2s}
+.post summary:hover h3{color:var(--brass)}
+.post .lede{color:#C4D3E5;font-size:16px;margin:0}
+.post .more{display:inline-block;margin-top:12px;font-size:12px;letter-spacing:.08em;color:var(--brass)}
+.post[open] .more{display:none}
+.post .body{margin-top:4px}
+.post .body p{color:#C4D3E5;font-size:16px;margin:16px 0 0;max-width:64ch}
+.post .body p b{color:var(--text);font-weight:600}
+@media(max-width:900px){.ngrid{grid-template-columns:1fr;gap:38px}}
+/* references */
+.refsec{border-bottom:1px solid var(--line)}
+.refsec .wrap{padding:70px 24px}
+.hero-ref{border:1px solid #2F5BC4;box-shadow:0 0 50px -18px #4F80FF66;background:linear-gradient(180deg,#141F1A00,#121B3300),var(--ground);padding:32px 34px;margin-top:30px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:start}
+.hero-ref .qm{font-family:'Archivo';font-weight:800;font-size:64px;line-height:.8;color:var(--brass);opacity:.45}
+.hero-ref blockquote{margin:0;font-size:clamp(17px,2vw,21px);line-height:1.5;color:var(--text)}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-top:none;margin-top:0}
+.rcard{background:var(--ground);padding:24px;display:flex;flex-direction:column;transition:background .22s}
+.rcard:hover{background:var(--raised)}
+.rcard blockquote{margin:0 0 auto;font-size:15px;line-height:1.55;color:#C4D3E5}
+.sig{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-style:normal}
+.sig b{display:block;color:var(--text);font-weight:600;font-size:14px;line-height:1.3}
+.sig span{display:block;font-size:12.5px;color:var(--dim);margin-top:4px;line-height:1.4}
+.sig em{display:block;font-style:normal;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--brass);margin-top:8px}
+.refnote{font-size:13px;color:var(--dim);line-height:1.55;margin:22px 0 0}
+@media(max-width:900px){.rgrid{grid-template-columns:1fr 1fr}.hero-ref{grid-template-columns:1fr;gap:12px;padding:26px}}
+@media(max-width:620px){.rgrid{grid-template-columns:1fr}}
+</style>
+<section class="notes" id="notes">
+  <div class="wrap">
+    <div class="sechd rise">
+      <h2><span class="ix">05 — Notes</span>Notes from the work</h2>
+      <p>On requirements, user stories, prioritisation and what happens after something ships.</p>
+    </div>
+    <div class="ngrid rise">
+      <div>
+        <details class="post" open>
+          <summary>
+            <p class="date mono">Requirements</p>
+            <h3>The requirement you were given is usually a solution</h3>
+            <p class="lede">Someone asks for a new field on a form. That is not a requirement — it is a solution they have already chosen on your behalf. Build it as stated and you have solved their guess rather than their problem, and you will be back in three weeks solving it again.</p>
+            <span class="more mono">Read on &rarr;</span>
+          </summary>
+          <div class="body">
+            <p>The tell is grammatical. A requirement describes an outcome someone needs; a solution describes a thing to build. "Add a dropdown for retention code" is the second. "I cannot tell which retention rule applies without calling the archive team" is the first, and it has several possible answers, only one of which is a dropdown.</p>
+            <p>Asking "why" five times works on paper and reads as interrogation in a room. What actually works is asking someone to <b>walk you through the last time it went wrong</b>. People are vague about processes and extremely precise about the morning they had to stay late.</p>
+            <p>The clearest example I have: application teams kept asking for bespoke onboarding configurations. Every single request was reasonable on its own. Taken together, sixty reasonable requests were not sixty requirements — they were one signal that the intake process itself was the problem. The answer was a self-serve platform, not sixty configurations, and nobody had asked for that because nobody thought it was available.</p>
+            <p>One caution, because this can turn into a bad habit: sometimes the solution they named is simply correct, and interrogating it wastes everyone's afternoon. The point is not to overrule the business. It is to know <b>which</b> you are holding — a problem or a proposal — before you commit engineering time to it.</p>
+          </div>
+        </details>
+
+        <details class="post">
+          <summary>
+            <p class="date mono">User stories</p>
+            <h3>An acceptance criterion that needs a conversation is not finished</h3>
+            <p class="lede">My test for whether a story is ready: could an engineer pick it up on a Monday morning and build it without asking me a single question? If the answer is no, it is not ready — however well the description reads.</p>
+            <span class="more mono">Read on &rarr;</span>
+          </summary>
+          <div class="body">
+            <p>Vague acceptance criteria do not remove a decision, they move it. Whoever picks up the ticket now makes the call instead, usually at speed, usually without the context you had, and usually in a way nobody finds out about until UAT.</p>
+            <p>Given / When / Then is not ceremony. It is useful because it forces three things into the open that prose lets you skate over: <b>the state the system is in, the trigger, and the observable result</b>. If you cannot write the result as something you could point at on a screen or in a table, you do not yet know what you are asking for.</p>
+            <p>The edge cases are the actual work. What happens when the data is missing, arrives late, arrives twice, or the user does not have permission to see half of it? Those paths are where production incidents come from, and they are what gets dropped when a story is written in a hurry.</p>
+            <p>The other routine omission is non-functional: how fast, how many at once, how long it is retained, who may see it. These feel like infrastructure concerns. They are requirements, and leaving them out does not remove them — it just means someone else picks a value for you, silently, and you find out what they picked in a year.</p>
+            <p>My habit is to write the test before I call the story done. If I cannot describe how I would prove it works, I have written a wish.</p>
+          </div>
+        </details>
+
+        <details class="post">
+          <summary>
+            <p class="date mono">Product</p>
+            <h3>Prioritisation is saying no with a reason that survives the escalation</h3>
+            <p class="lede">Anyone can rank a backlog. The part that takes something is telling an internal customer their request is not happening this quarter — and having that decision hold when they go over your head, which they will.</p>
+            <span class="more mono">Read on &rarr;</span>
+          </summary>
+          <div class="body">
+            <p>MoSCoW, value-versus-effort, RICE — all useful for structuring your own thinking, all useless in the conversation itself. Nobody has ever accepted a no because it scored lower on a grid you built.</p>
+            <p>What makes a no survive is that <b>it is not your opinion</b>. It is a criterion that was agreed before the request arrived, by people who carry the consequence.</p>
+            <p>On the archiving platform that meant building a bank-wide appraisal framework with Finance, Risk and Compliance — agreeing in advance what made data worth retaining and what made it worth retiring. Once those criteria existed and were signed, individual decisions stopped being mine to defend. I was not refusing anyone. I was applying something they had already endorsed, and the conversation moved from argument to evidence.</p>
+            <p>The anti-pattern is prioritising by volume: whoever shouts loudest, or whoever is most senior, gets built first. It feels responsive and it quietly destroys the roadmap, because the teams who followed the process learn that following the process was the wrong move.</p>
+            <p>One practical thing: <b>a no with a date is far easier to give than a no</b>. "Not this quarter, and here is what would have to change for it to make the next one" keeps the relationship intact and is usually true anyway.</p>
+          </div>
+        </details>
+
+        <details class="post">
+          <summary>
+            <p class="date mono">Product</p>
+            <h3>Shipping is not adoption</h3>
+            <p class="lede">We replaced a manual onboarding process with a self-serve platform. It went live, it worked, and for the first few weeks a good number of teams carried on emailing their requests to us exactly as before.</p>
+            <span class="more mono">Read on &rarr;</span>
+          </summary>
+          <div class="body">
+            <p>Delivery metrics measure the team. Velocity, cycle time, tickets closed — all real, none of them evidence that anything improved for the people the thing was built for. Adoption metrics measure the product, and they are the uncomfortable ones.</p>
+            <p>What we actually tracked: applications onboarded <b>through</b> the platform versus around it, time from first login to a successful submission, and how many teams needed help to get there. That last number is the honest one. If people can only use your product with you sitting next to them, you have built a service and called it a product.</p>
+            <p>The reason teams went around it was not that the new route was bad. It was that the old route still worked and was already known, and switching costs attention that nobody has spare. Familiar and adequate beats better and unfamiliar almost every time.</p>
+            <p>Two things fixed it. Closing the old route — but only once the new one was genuinely easier, because closing it first would just have made us the obstacle. And training the analyst team properly, so that adoption did not depend on me being available to explain it. A platform that needs its product owner present is not finished.</p>
+            <p>The standard I have landed on: a product is not done when it works. It is done when the people it was built for would be annoyed if you took it away.</p>
+          </div>
+        </details>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="refsec" id="refs">
+  <div class="wrap">
+    <div class="sechd rise">
+      <h2><span class="ix">06 — References</span>What people who worked with me say</h2>
+      <p>Recommendations written on LinkedIn by managers, clients and colleagues.</p>
+    </div>
+
+    <div class="hero-ref rise">
+      <span class="qm" aria-hidden="true">&ldquo;</span>
+      <div>
+        <blockquote>His technical skill and learning capability make him an outstanding candidate for the onboarding and business stakeholder interaction process — to acquire the business requirement and translate it to technical implementation. He is one of our good resources, and I can recommend him for any new career he wants to choose.</blockquote>
+        <div class="sig">
+          <b>Mohamed Yousuf Gani Shaik Shahul Hameed</b>
+          <span>Director, UBS — managed Arun directly</span>
+          <em class="mono">August 2026</em>
+        </div>
+      </div>
+    </div>
+
+    <div class="rgrid rise">
+      <div class="rcard">
+        <blockquote>I worked together with Arun on multiple Teamcenter PLM topics. As a client, I was very satisfied with Arun's competence and problem-solving skills. It was very easy to communicate with Arun, and I was able to fully rely that agreed things get done on the agreed schedule. I would recommend Arun for any similar roles.</blockquote>
+        <div class="sig"><b>Ilona Saarela</b><span>IS Functional Analyst, ABB — was Arun's client</span><em class="mono">September 2022</em></div>
+      </div>
+      <div class="rcard">
+        <blockquote>He's a skilled professional and has excellent problem-solving skills. He always used to come up with better and long-term solutions. He is a quick learner and his technical knowledge is highly commendable. He is a great team player and communicator.</blockquote>
+        <div class="sig"><b>Sushma M U</b><span>PLM Consultant, Piterion — ex-Deloitte USI, TCS — same team</span><em class="mono">October 2022</em></div>
+      </div>
+      <div class="rcard">
+        <blockquote>Arun is a perfect example of a skilled developer. He is one of the most dedicated professionals I have worked with, and is willing to put in that extra help whenever a project needs it. His expertise as a C and SQL developer is considerable, and it helped our team come up with more efficient solutions on different projects.</blockquote>
+        <div class="sig"><b>Shashi Upadhyay</b><span>Teamcenter Developer — same team</span><em class="mono">September 2022</em></div>
+      </div>
+      <div class="rcard">
+        <blockquote>Arun joined the team as a fresher and showed excellent capabilities in understanding PLM Teamcenter concepts, working with customisation tasks and meeting client requirements. He possesses good knowledge of SQL concepts. It was a great experience to work with Arun.</blockquote>
+        <div class="sig"><b>Veena Bhasme</b><span>Senior PLM Teamcenter Developer, Volkswagen Group Digital Solutions</span><em class="mono">September 2022</em></div>
+      </div>
+      <div class="rcard">
+        <blockquote>I taught Arun in a graduate-level Project Management course and he demonstrated outstanding professionalism and attentiveness. His responses to assignments were consistently top calibre and reflected a deep understanding of the material presented.</blockquote>
+        <div class="sig"><b>Randell McNair, D.B.A.</b><span>Practitioner-Scholar &amp; Research Consultant — taught Arun</span><em class="mono">May 2023</em></div>
+      </div>
+      <div class="rcard">
+        <blockquote>Arun is a smart individual, owns his work, and is integral to the work allocated to him. He would be a great addition to any team he is a part of.</blockquote>
+        <div class="sig"><b>Praveen Naradasu</b><span>Senior Manufacturing Engineer — NPI &amp; high-volume manufacturing</span><em class="mono">September 2022</em></div>
+      </div>
+    </div>
+    <p class="refnote">All quotes are LinkedIn recommendations, shown with the author's name, role and date. Further references available on request.</p>
+  </div>
+</section>
+
+<style>
+.stack{border-bottom:1px solid var(--line)}
+.stack .wrap{padding:60px 24px}
+.srow{display:grid;grid-template-columns:150px 1fr;gap:34px;padding:17px 0;border-top:1px solid var(--line)}
+.srow:first-of-type{border-top:none}
+.srow dt{font-family:'Archivo';font-weight:600;font-size:15px}
+.srow dd{margin:0;color:var(--dim);font-size:15px;line-height:1.65}
+.srow dd b{color:var(--text);font-weight:500}
+@media(max-width:700px){.srow{grid-template-columns:1fr;gap:5px}}
+</style>
+<section class="stack" id="stack">
+  <div class="wrap">
+    <div class="sechd rise"><h2><span class="ix">07 — Capability</span>Stack</h2><p>What I actually use, not what I have read about.</p></div>
+    <dl style="margin-top:26px" class="rise">
+      <div class="srow"><dt>Product</dt><dd><b>Product roadmap and backlog ownership</b> · discovery and problem framing · user stories and acceptance criteria · <b>prioritisation</b> with Finance, Risk and Compliance · business case and value assessment · A/B testing · adoption and KPI tracking · stakeholder management</dd></div>
+      <div class="srow"><dt>Analysis</dt><dd><b>Requirements elicitation</b> · BRD/FRD and technical specifications · use cases and user stories · as-is / to-be process mapping · gap and impact analysis · system and solution design · interface specification</dd></div>
+      <div class="srow"><dt>Data</dt><dd><b>Advanced SQL</b> (tuning, indexing) · SQL Server · Databricks SQL · data modelling and mapping · reconciliation and integrity verification · ETL/ELT · <b>Python</b> (Pandas, PySpark)</dd></div>
+      <div class="srow"><dt>Cloud</dt><dd><b>Azure</b> (Blob Storage, DevOps, OpenAI) · <b>Databricks</b> · Spark · Delta Lake · AWS (S3, Redshift, Glue, Lambda) · GitLab CI/CD · REST APIs</dd></div>
+      <div class="srow"><dt>AI</dt><dd><b>GenAI agents</b> · Azure OpenAI / GPT-4 · prompt and context design · <b>human-in-the-loop and guardrail design</b> · LLM-assisted data validation · AI use-case intake and review</dd></div>
+      <div class="srow"><dt>Governance</dt><dd>Data classification and retention · legal hold · <b>RBAC</b> · regional data residency · regulatory compliance · audit readiness · technology risk</dd></div>
+      <div class="srow"><dt>Reporting</dt><dd><b>Power BI</b> · Tableau · advanced Excel (pivots, forecasting, scenario modelling) · KPI and metrics reporting · Visio</dd></div>
+      <div class="srow"><dt>Delivery</dt><dd>Agile / Scrum / SDLC · UAT planning and execution · defect triage · root-cause analysis · second-level production support · JIRA · Confluence · Azure DevOps</dd></div>
+      <div class="srow"><dt>Credentials</dt><dd><b>M.S. Business Analytics &amp; Information Systems</b>, University of South Florida · B.Tech Information Technology, JNTU · CBAP (in progress) · Claude Certified Architect — Professional · Databricks Certified Data Engineer · Lean Six Sigma Green Belt</dd></div>
+    </dl>
+  </div>
+</section>
+
+<style>
+.fb{border-bottom:1px solid var(--line);background:var(--surface)}
+.fb .wrap{padding:66px 24px;display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.fb h2{font-size:clamp(26px,3.6vw,38px);font-weight:800}
+.fb .intro p{color:var(--dim);margin:18px 0 0;max-width:46ch;font-size:16px}
+.fb form{display:grid;gap:14px}
+.fbrow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fb label{display:block;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--cyan);margin-bottom:7px;font-family:'IBM Plex Mono'}
+.fb input,.fb textarea{width:100%;background:var(--ground);border:1px solid var(--line);color:var(--text);font-family:'IBM Plex Sans';font-size:15.5px;padding:12px 14px;transition:border-color .2s,box-shadow .2s}
+.fb input:focus,.fb textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px #4F80FF22}
+.fb textarea{min-height:130px;resize:vertical;line-height:1.5}
+.fb button{justify-self:start;padding:14px 26px;background:var(--grad);border:none;color:#05080F;font-family:'IBM Plex Mono';font-size:13px;font-weight:600;letter-spacing:.05em;cursor:pointer;box-shadow:0 6px 26px -8px #4F80FFAA;transition:filter .2s,transform .2s}
+.fb button:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.fbmsg{font-size:14px;line-height:1.55;padding:14px 16px;border:1px solid var(--line);background:var(--ground);color:var(--dim);display:none}
+.fbmsg.show{display:block}
+.fbmsg b{color:var(--text)}
+.fbmsg a{color:var(--cyan)}
+@media(max-width:860px){.fb .wrap{grid-template-columns:1fr;gap:30px}.fbrow{grid-template-columns:1fr}}
+</style>
+<section class="fb" id="feedback">
+  <div class="wrap">
+    <div class="intro rise">
+      <h2>Tell me what you think</h2>
+      <p>If you have landed here from a role, a referral or curiosity, I would like to know what was useful and what was missing. Everything sent here reaches my inbox directly.</p>
+      <p style="font-size:14px">Or write to <a class="ul" href="mailto:pathipati.arun@gmail.com" style="color:var(--cyan)">pathipati.arun@gmail.com</a>.</p>
+    </div>
+    <form id="fbform" class="rise" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <div class="fbrow">
+        <div><label for="fbname">Name</label><input id="fbname" name="name" type="text" autocomplete="name" required></div>
+        <div><label for="fbemail">Email</label><input id="fbemail" name="email" type="email" autocomplete="email" required></div>
+      </div>
+      <div><label for="fbrole">Company or role <span style="text-transform:none;letter-spacing:0;color:var(--dim)">(optional)</span></label><input id="fbrole" name="company" type="text" autocomplete="organization"></div>
+      <div><label for="fbmsg">Message</label><textarea id="fbmsg" name="message" required placeholder="What stood out, what was missing, or what you would like to talk about."></textarea></div>
+      <button type="submit">Send feedback</button>
+      <p class="fbmsg" id="fbnote"></p>
+    </form>
+  </div>
+</section>
+
+<style>
+.end .wrap{padding:84px 24px}
+.end h2{font-size:clamp(30px,5vw,52px);font-weight:800;max-width:22ch;line-height:1.05}
+.end h2 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#4F80FF}
+.end p{color:var(--dim);max-width:54ch;margin:22px 0 34px;font-size:17px}
+.foot{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:#7E93AE}
+</style>
+<section class="end" id="contact">
+  <div class="wrap">
+    <h2>Open to <span>Product Owner</span>, Business Systems Analyst and AI Governance roles.</h2>
+    <p>Dallas, TX, and open to relocation across the US. Email is fastest — I reply to everything.</p>
+    <div class="row mono" style="display:flex;gap:12px;flex-wrap:wrap">
+      <a class="btn fill" href="mailto:pathipati.arun@gmail.com">pathipati.arun@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/arun-pathipati-03861a136">LinkedIn</a>
+      <a class="btn" href="resume.pdf">Résumé (PDF)</a>
+    </div>
+    <div class="foot mono" style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px;text-align:left">
+      <div>
+        <b style="display:block;color:var(--text);font-family:'Archivo';font-size:14px;letter-spacing:0;margin-bottom:9px">Arun Kumar Pathipati</b>
+        <span style="display:block;line-height:1.7">Business Systems Analyst &amp; Product Owner<br>Dallas, Texas · Open to relocation<br>+1 813 869 4425</span>
+      </div>
+      <div>
+        <b style="display:block;color:var(--dim);margin-bottom:9px;letter-spacing:.14em">SECTIONS</b>
+        <span style="display:block;line-height:1.9"><a class="ul" style="color:#7E93AE" href="#work">Case studies</a><br><a class="ul" style="color:#7E93AE" href="#tool">Governance tool</a><br><a class="ul" style="color:#7E93AE" href="#venture">Venture</a><br><a class="ul" style="color:#7E93AE" href="#notes">Notes</a><br><a class="ul" style="color:#7E93AE" href="#refs">References</a><br><a class="ul" style="color:#7E93AE" href="#feedback">Feedback</a></span>
+      </div>
+      <div>
+        <b style="display:block;color:var(--dim);margin-bottom:9px;letter-spacing:.14em">ELSEWHERE</b>
+        <span style="display:block;line-height:1.9"><a class="ul" style="color:#7E93AE" href="https://www.linkedin.com/in/arun-pathipati-03861a136">LinkedIn</a><br><a class="ul" style="color:#7E93AE" href="mailto:pathipati.arun@gmail.com">Email</a><br><a class="ul" style="color:#7E93AE" href="resume.pdf">Résumé</a></span>
+      </div>
+    </div>
+    <p class="mono" style="margin:26px 0 0;font-size:11.5px;color:#647A94;line-height:1.6">All diagrams are generic recreations drawn for this site. No employer data, document or system detail appears anywhere on these pages.</p>
+  </div>
+</section>
+
+<script>
+/* ---- hero schematic: slow drifting node grid ---- */
+(function(){
+  var c=document.getElementById('bg'),x=c.getContext('2d'),W,H,N=[],raf;
+  function size(){W=c.width=c.offsetWidth*devicePixelRatio;H=c.height=c.offsetHeight*devicePixelRatio;}
+  function init(){N=[];var n=Math.min(46,Math.round(W*H/90000));for(var i=0;i<n;i++)N.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.14*devicePixelRatio,vy:(Math.random()-.5)*.14*devicePixelRatio});}
+  function draw(){
+    x.clearRect(0,0,W,H);
+    for(var i=0;i<N.length;i++){var a=N[i];a.x+=a.vx;a.y+=a.vy;
+      if(a.x<0||a.x>W)a.vx*=-1; if(a.y<0||a.y>H)a.vy*=-1;
+      for(var j=i+1;j<N.length;j++){var b=N[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.sqrt(dx*dx+dy*dy),m=170*devicePixelRatio;
+        if(d<m){x.strokeStyle='rgba(53,214,245,'+(.16*(1-d/m))+')';x.lineWidth=devicePixelRatio;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();}}
+      x.fillStyle='rgba(255,179,64,.5)';x.fillRect(a.x-1.2*devicePixelRatio,a.y-1.2*devicePixelRatio,2.4*devicePixelRatio,2.4*devicePixelRatio);
+    }
+    raf=requestAnimationFrame(draw);
+  }
+  function start(){size();init();cancelAnimationFrame(raf);
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches){draw();cancelAnimationFrame(raf);}else draw();}
+  addEventListener('resize',start);start();
+})();
+
+/* ---- risk assessment ---- */
+(function(){
+  var TIERS=[
+    {min:4,  name:'Low',      color:'#3DDC97', bars:1, desc:'Light-touch governance. Register it, name an owner, keep logs.',
+     c:['Register the use case and name a single accountable owner','Record what data it uses and where that data came from','Log inputs and outputs so behaviour can be reviewed later','Re-assess if scope, data or autonomy changes'],
+     n:['GOVERN','MAP']},
+    {min:8,  name:'Moderate', color:'#35D6F5', bars:2, desc:'Standard review. Evidence quality before launch and sample it afterwards.',
+     c:['Everything in the tier below','Data classification review signed by the data owner','Documented acceptance criteria the output must meet','Ongoing output sampling with a defined error threshold','Named escalation path for failures','Go-live sign-off recorded with date and approver'],
+     n:['GOVERN','MAP','MEASURE']},
+    {min:12, name:'High',     color:'#FFB340', bars:3, desc:'Formal review required. A human stays in the decision, not just the loop.',
+     c:['Everything in the tiers below','Privacy impact assessment before any build work starts','Human approval on every action that leaves the system','Confidence threshold below which the case escalates to a named person','Bias and data-quality testing with results documented','Review by security, privacy and compliance before go-live','Monitoring for drift with an agreed intervention point'],
+     n:['GOVERN','MAP','MEASURE','MANAGE']},
+    {min:15, name:'Critical', color:'#FF6B81', bars:4, desc:'Senior approval. Autonomy is the thing to remove, not the thing to manage.',
+     c:['Everything in the tiers below','No autonomous action on regulated, legal or financial outcomes','Legal review and a documented regulatory position','Full decision traceability — inputs, version and reasoning retained per output','Continuous monitoring with defined bias and drift thresholds','A tested kill switch, and a named person who may use it','Approval at governance committee or board level','Scheduled re-assessment, not a one-time sign-off']},
+  ];
+  TIERS[3].n=['GOVERN','MAP','MEASURE','MANAGE'];
+  var f=document.getElementById('f'),tn=document.getElementById('tname'),td=document.getElementById('tdesc'),
+      cl=document.getElementById('clist'),mt=document.getElementById('meter'),nb=document.getElementById('nist');
+  function render(){
+    var d=new FormData(f),s=0;
+    ['data','auto','impact','expl'].forEach(function(k){s+=parseInt(d.get(k)||1,10);});
+    var t=TIERS[0];
+    for(var i=0;i<TIERS.length;i++) if(s>=TIERS[i].min) t=TIERS[i];
+    tn.textContent=t.name; tn.style.color=t.color;
+    td.textContent=t.desc;
+    mt.style.color=t.color;
+    [].forEach.call(mt.children,function(el,i){el.className=i<t.bars?'on':'';});
+    cl.innerHTML='';
+    t.c.forEach(function(item){var li=document.createElement('li');li.textContent=item;cl.appendChild(li);});
+    [].forEach.call(nb.children,function(el){el.className=t.n.indexOf(el.dataset.k)>-1?'on':'';});
+  }
+  f.addEventListener('change',render); render();
+})();
+
+/* ---- scroll progress, back-to-top, active section ---- */
+(function(){
+  var bar=document.getElementById('prog'),top=document.getElementById('top'),
+      links=[].slice.call(document.querySelectorAll('.nav nav a')),
+      secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));}),
+      tick=false;
+  function run(){
+    var h=document.documentElement,
+        max=h.scrollHeight-h.clientHeight,
+        y=h.scrollTop||document.body.scrollTop;
+    bar.style.width=(max>0?(y/max)*100:0)+'%';
+    top.className=y>700?'on':'';
+    var cur=-1;
+    for(var i=0;i<secs.length;i++){
+      if(secs[i]&&secs[i].getBoundingClientRect().top<=140) cur=i;
+    }
+    links.forEach(function(a,i){a.className=i===cur?'act':'';});
+    tick=false;
+  }
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(run);}},{passive:true});
+  addEventListener('resize',run); run();
+  top.addEventListener('click',function(e){e.preventDefault();scrollTo({top:0,behavior:'smooth'});});
+})();
+
+/* ---- count up the headline figures once, when they come into view ---- */
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  if(!('IntersectionObserver' in window)) return;
+  var els=[].slice.call(document.querySelectorAll('.band b'));
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return;
+      io.unobserve(e.target);
+      var el=e.target, full=el.textContent,
+          m=full.match(/^([^\d]*)([\d.]+)(.*)$/);
+      if(!m) return;
+      var pre=m[1], target=parseFloat(m[2]), post=m[3],
+          dec=(m[2].split('.')[1]||'').length, t0=null, D=900;
+      function step(t){
+        if(!t0) t0=t;
+        var p=Math.min((t-t0)/D,1), e2=1-Math.pow(1-p,3);
+        el.textContent=pre+(target*e2).toFixed(dec)+post;
+        if(p<1) requestAnimationFrame(step); else el.textContent=full;
+      }
+      requestAnimationFrame(step);
+    });
+  },{threshold:.55});
+  els.forEach(function(el){io.observe(el);});
+})();
+
+/* ---- feedback form ----
+   Set the action on #fbform to your Formspree endpoint and this posts natively once hosted.
+   Until then (and inside the preview frame) we never claim a message was sent. */
+(function(){
+  var f=document.getElementById('fbform'), note=document.getElementById('fbnote');
+  if(!f) return;
+  var configured=f.getAttribute('action').indexOf('YOUR_FORM_ID')===-1;
+  var framed=(function(){try{return window.self!==window.top;}catch(e){return true;}})();
+  function say(html){note.innerHTML=html;note.className='fbmsg show';}
+  f.addEventListener('submit',function(e){
+    if(configured && !framed) return;              /* let the browser post it */
+    e.preventDefault();
+    var d=new FormData(f),
+        body='From: '+(d.get('name')||'')+' <'+(d.get('email')||'')+'>\n'
+            +'Company: '+(d.get('company')||'—')+'\n\n'+(d.get('message')||''),
+        mail='mailto:pathipati.arun@gmail.com?subject='
+            +encodeURIComponent('Portfolio feedback from '+(d.get('name')||'a visitor'))
+            +'&body='+encodeURIComponent(body);
+    say('<b>This preview cannot send mail.</b> Your message has not been sent. '
+       +'<a href="'+mail+'">Open it in your email app</a>, or copy it below and send to '
+       +'<b>pathipati.arun@gmail.com</b>.<br><br>'
+       +'<button type="button" id="fbcopy" style="padding:9px 16px;font-size:12px">Copy message</button>');
+    var c=document.getElementById('fbcopy');
+    if(c) c.addEventListener('click',function(){
+      navigator.clipboard.writeText(body).then(function(){c.textContent='Copied';},
+        function(){c.textContent='Copy failed — select the text above';});
+    });
+  });
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
