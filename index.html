@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
 /* Instrument panel. Hash-routed pages, so each view is short; the landing carries the argument. */
-:root{--ground:#060A12;--surface:#0D1420;--raised:#16202E;--line:#1F2E42;--text:#F4F8FC;--dim:#90A4BD;--body:#C4D3E5;--brass:#FFB340;--blue:#4F80FF;--cyan:#35D6F5;--good:#3DDC97;--high:#FF8A5B;--crit:#FF6B81;--grad:linear-gradient(100deg,#4F80FF,#35D6F5);color-scheme:dark}
+:root{--ground:#060A12;--surface:#0D1420;--raised:#16202E;--line:#1F2E42;--text:#F4F8FC;--dim:#90A4BD;--body:#C4D3E5;--brass:#8295AC;--blue:#4F80FF;--cyan:#49C4DE;--good:#3DDC97;--high:#FF8A5B;--crit:#FF6B81;--grad:linear-gradient(100deg,#4F80FF,#49C4DE);color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--ground);color:var(--text);font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
 h1,h2,h3,h4{font-family:'Archivo',Helvetica,Arial,sans-serif;margin:0;text-wrap:balance;letter-spacing:-.025em}
@@ -23,20 +23,20 @@ svg{max-width:100%}
 .view{display:none}
 .view.on{display:block;animation:fade .32s ease both}
 @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-#prog{position:fixed;top:0;left:0;height:3px;background:var(--grad);width:0;z-index:60;box-shadow:0 0 12px #4F80FF80}
+#prog{position:fixed;top:0;left:0;height:2px;background:var(--cyan);width:0;z-index:60;opacity:.85}
 #top{position:fixed;right:20px;bottom:20px;z-index:55;width:42px;height:42px;display:grid;place-items:center;background:var(--raised);border:1px solid var(--line);color:var(--dim);text-decoration:none;opacity:0;pointer-events:none;transition:opacity .25s}
 #top.on{opacity:1;pointer-events:auto}
 #top:hover{border-color:var(--blue);color:var(--cyan)}
 .btn{display:inline-block;padding:12px 20px;font-size:12.5px;letter-spacing:.05em;text-decoration:none;border:1px solid var(--line);color:var(--text);font-family:'IBM Plex Mono',monospace;transition:border-color .2s,color .2s,transform .2s}
 .btn:hover{border-color:var(--blue);color:var(--cyan);transform:translateY(-1px)}
-.btn.fill{background:var(--grad);border-color:transparent;color:#05080F;font-weight:600;box-shadow:0 6px 24px -8px #4F80FFAA}
-.btn.fill:hover{filter:brightness(1.12);color:#05080F}
+.btn.fill{background:var(--cyan);border-color:var(--cyan);color:#05080F;font-weight:600}
+.btn.fill:hover{filter:brightness(1.08);color:#05080F;border-color:var(--cyan)}
 .hd{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:26px}
 .hd h2{font-size:clamp(23px,3.2vw,32px);font-weight:800}
 .hd h2 .ix{display:block;font-family:'IBM Plex Mono';font-size:11px;letter-spacing:.18em;color:var(--brass);margin-bottom:10px;font-weight:400}
 .hd p{margin:0;color:var(--dim);font-size:14.5px;max-width:42ch}
 .pagehd{border-bottom:1px solid var(--line)}
-.pagehd .wrap{padding:46px 22px 34px}
+.pagehd .wrap{padding:62px 22px 46px}
 .pagehd .back{font-family:'IBM Plex Mono';font-size:11px;letter-spacing:.12em;color:var(--dim);text-decoration:none}
 .pagehd .back:hover{color:var(--cyan)}
 .pagehd h1{font-size:clamp(28px,4.6vw,46px);font-weight:800;margin:16px 0 0;line-height:1.04}
@@ -44,7 +44,7 @@ svg{max-width:100%}
 .pagehd .role b{color:var(--text);font-weight:500}
 .pagehd .when{font-family:'IBM Plex Mono';font-size:12px;letter-spacing:.08em;color:var(--brass);margin-top:14px;display:block}
 .sec{border-bottom:1px solid var(--line)}
-.sec .wrap{padding:46px 22px}
+.sec .wrap{padding:66px 22px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -73,21 +73,21 @@ svg{max-width:100%}
 <style>
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
-.hero .wrap{position:relative;padding:54px 22px 40px}
+.hero .wrap{position:relative;padding:76px 22px 58px}
 .title{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--brass);margin:0 0 22px}
 .hero h1{font-size:clamp(31px,5vw,54px);font-weight:800;line-height:1.07;max-width:25ch}
-.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#4F80FF}
-.hero .second{font-family:'Archivo',Helvetica,Arial,sans-serif;font-weight:500;font-size:clamp(17px,2.2vw,24px);color:var(--dim);margin:14px 0 0;max-width:42ch;line-height:1.3;letter-spacing:-.015em}
+.hero h1 em{font-style:normal;color:var(--cyan)}
+.hero .second{margin-top:20px;font-family:'Archivo',Helvetica,Arial,sans-serif;font-weight:500;font-size:clamp(17px,2.2vw,24px);color:var(--dim);margin:14px 0 0;max-width:42ch;line-height:1.3;letter-spacing:-.015em}
 .who{display:flex;gap:7px;flex-wrap:wrap;margin:26px 0 0}
 .who span{font-size:12px;padding:6px 11px;border:1px solid var(--line);background:#0D142099;color:var(--body)}
-.who span.k{border-color:#2B4570;color:var(--cyan)}
+.who span.k{color:var(--text)}
 .ctx{display:flex;gap:9px 22px;flex-wrap:wrap;margin-top:22px;font-size:13px;color:var(--dim)}
 .ctx a{text-decoration:none;border-bottom:1px solid #4F80FF55}
 .row{display:flex;gap:11px;flex-wrap:wrap;margin-top:24px}
 .band{border-bottom:1px solid var(--line);background:var(--surface)}
 .band .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);padding:0}
 .band .c{background:var(--surface);padding:20px}
-.band b{display:block;font-family:'Archivo',Helvetica,sans-serif;font-weight:800;font-size:clamp(25px,3.6vw,38px);line-height:1;font-variant-numeric:tabular-nums;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#4F80FF}
+.band b{display:block;font-family:'Archivo',Helvetica,sans-serif;font-weight:800;font-size:clamp(27px,3.8vw,42px);line-height:1;font-variant-numeric:tabular-nums;color:var(--text)}
 .band span{display:block;margin-top:8px;font-size:12px;color:var(--dim);line-height:1.35}
 .orgs{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:26px}
 .oc{background:var(--ground);padding:26px 24px 24px;display:flex;flex-direction:column;transition:background .22s}
@@ -97,7 +97,7 @@ svg{max-width:100%}
 .oc .rl{font-size:13px;color:var(--dim);margin:0 0 14px}
 .oc p{margin:0 0 auto;font-size:15px;line-height:1.55;color:var(--body)}
 .oc .nums{display:block;margin:18px 0 16px;padding-top:14px;border-top:1px solid var(--line);font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--cyan);line-height:1.6}
-.quote{border:1px solid #2F5BC4;box-shadow:0 0 50px -18px #4F80FF66;background:linear-gradient(180deg,#4F80FF14,#35D6F50A),var(--ground);padding:30px 32px;margin-top:40px;display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:start}
+.quote{border:1px solid var(--line);background:var(--surface);padding:30px 32px;margin-top:40px;display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:start}
 .quote .qm{font-family:'Archivo',Helvetica,sans-serif;font-weight:800;font-size:60px;line-height:.8;color:var(--blue);opacity:.5}
 .quote blockquote{margin:0;font-size:clamp(16px,1.9vw,20px);line-height:1.5}
 .quote cite{display:block;margin-top:16px;font-style:normal;font-size:13px;color:var(--dim)}
@@ -189,7 +189,7 @@ svg{max-width:100%}
 .who2 i{display:block;font-style:normal;color:var(--dim);letter-spacing:.04em}
 .card h3{font-size:clamp(17px,2.1vw,22px);font-weight:600;line-height:1.3;transition:color .2s}
 .card .one{margin:7px 0 0;color:var(--dim);font-size:14.5px;line-height:1.5;max-width:62ch}
-.card .fig{font-family:'Archivo',Helvetica,Arial,sans-serif;font-weight:800;font-size:19px;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#4F80FF;white-space:nowrap;text-align:right}
+.card .fig{font-family:'Archivo',Helvetica,Arial,sans-serif;font-weight:800;font-size:20px;color:var(--text);white-space:nowrap;text-align:right}
 .card .fig small{display:block;font-family:'IBM Plex Mono';font-size:10px;font-weight:400;letter-spacing:.1em;color:var(--dim);-webkit-text-fill-color:var(--dim);margin-top:5px}
 .card .open{font-family:'IBM Plex Mono';font-size:11px;letter-spacing:.1em;color:var(--cyan);margin-top:9px;display:inline-block}
 .card[open] .open{display:none}
@@ -199,14 +199,14 @@ svg{max-width:100%}
 .det dd{margin:6px 0 0;color:var(--body);font-size:15.5px;line-height:1.55}
 .det dd b{color:var(--text);font-weight:600}
 .det dl{margin:0}
-.out{margin-top:18px;padding:13px 16px;background:linear-gradient(90deg,#4F80FF14,transparent);border-left:3px solid var(--blue);font-size:15px}
+.out{margin-top:18px;padding:13px 16px;background:var(--surface);border-left:2px solid var(--cyan);font-size:15px}
 .viz{background:var(--surface);border:1px solid var(--line);padding:18px}
 .viz figcaption{font-size:11.5px;color:var(--dim);margin-top:12px;line-height:1.5}
 
 @media(max-width:860px){.card summary{grid-template-columns:1fr;gap:10px}.card .fig{text-align:left}.det{grid-template-columns:1fr;gap:22px}}
 </style>
 <style>.val{border-bottom:1px solid var(--line)}
-.val .wrap{padding:52px 22px}
+.val .wrap{padding:66px 22px}
 .arc{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:26px}
 .stage{background:var(--ground);padding:22px 20px;position:relative;transition:background .22s}
 .stage:hover{background:var(--raised)}
@@ -214,9 +214,9 @@ svg{max-width:100%}
 .stage h4{font-family:'Archivo',Helvetica,Arial,sans-serif;font-size:17px;font-weight:600;margin:11px 0 10px;line-height:1.25}
 .stage p{margin:0;font-size:14px;line-height:1.5;color:var(--dim)}
 .stage .ret{display:block;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-family:'IBM Plex Mono';font-size:11.5px;line-height:1.55;color:var(--cyan)}
-.stage::after{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad);opacity:.25}
-.stage:nth-child(1)::after{opacity:.3}.stage:nth-child(2)::after{opacity:.5}
-.stage:nth-child(3)::after{opacity:.75}.stage:nth-child(4)::after{opacity:1}
+.stage::after{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--cyan);opacity:.18}
+.stage:nth-child(1)::after{opacity:.22}.stage:nth-child(2)::after{opacity:.42}
+.stage:nth-child(3)::after{opacity:.66}.stage:nth-child(4)::after{opacity:.9}
 .vtab{width:100%;border-collapse:collapse;margin-top:34px}
 .vtab th{font-family:'IBM Plex Mono';font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);text-align:left;padding:0 20px 11px 0;border-bottom:2px solid var(--line);font-weight:500}
 .vtab td{font-size:15px;line-height:1.5;padding:14px 20px 14px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--body)}
@@ -306,31 +306,31 @@ svg{max-width:100%}
           <dt>Outcome</dt><dd>Compliant, on-schedule cutover with <b>100% source-to-destination verification</b> across every regional wave.</dd>
         </dl>
         <figure class="viz"><svg viewBox="0 0 440 290" role="img" aria-label="Diagram: source estate is frozen into a signed baseline, migrated in waves, then each wave is reconciled by row count, byte count and content digest against that baseline before the target is accepted.">
-          <defs><marker id="a1" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#35D6F5"/></marker>
-          <marker id="a2" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#FFB340"/></marker></defs>
+          <defs><marker id="a1" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#49C4DE"/></marker>
+          <marker id="a2" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#E0A355"/></marker></defs>
           <rect x="6" y="28" width="96" height="62" fill="#16202E" stroke="#1F2E42"/>
           <text x="54" y="54" fill="#F4F8FC" font-size="11.5" font-family="IBM Plex Sans" text-anchor="middle">Source estate</text>
           <text x="54" y="71" fill="#90A4BD" font-size="9.5" font-family="IBM Plex Mono" text-anchor="middle">4 divisions</text>
-          <rect x="6" y="110" width="96" height="52" fill="#060A12" stroke="#FFB340" stroke-dasharray="3 2"/>
-          <text x="54" y="131" fill="#FFB340" font-size="10.5" font-family="IBM Plex Mono" text-anchor="middle">SIGNED</text>
-          <text x="54" y="146" fill="#FFB340" font-size="10.5" font-family="IBM Plex Mono" text-anchor="middle">BASELINE</text>
-          <line x1="54" y1="90" x2="54" y2="107" stroke="#FFB340" stroke-width="1.4" marker-end="url(#a2)"/>
+          <rect x="6" y="110" width="96" height="52" fill="#060A12" stroke="#E0A355" stroke-dasharray="3 2"/>
+          <text x="54" y="131" fill="#E0A355" font-size="10.5" font-family="IBM Plex Mono" text-anchor="middle">SIGNED</text>
+          <text x="54" y="146" fill="#E0A355" font-size="10.5" font-family="IBM Plex Mono" text-anchor="middle">BASELINE</text>
+          <line x1="54" y1="90" x2="54" y2="107" stroke="#E0A355" stroke-width="1.4" marker-end="url(#a2)"/>
           <g font-size="10" font-family="IBM Plex Mono" fill="#90A4BD">
             <rect x="148" y="16" width="104" height="34" fill="#16202E" stroke="#1F2E42"/><text x="200" y="37" fill="#F4F8FC" text-anchor="middle">Wave 1 · AMER</text>
             <rect x="148" y="60" width="104" height="34" fill="#16202E" stroke="#1F2E42"/><text x="200" y="81" fill="#F4F8FC" text-anchor="middle">Wave 2 · EMEA</text>
             <rect x="148" y="104" width="104" height="34" fill="#16202E" stroke="#1F2E42"/><text x="200" y="125" fill="#F4F8FC" text-anchor="middle">Wave 3 · APAC</text>
           </g>
-          <line x1="102" y1="59" x2="145" y2="35" stroke="#35D6F5" stroke-width="1.2" marker-end="url(#a1)"/>
-          <line x1="102" y1="59" x2="145" y2="77" stroke="#35D6F5" stroke-width="1.2" marker-end="url(#a1)"/>
-          <line x1="102" y1="59" x2="145" y2="118" stroke="#35D6F5" stroke-width="1.2" marker-end="url(#a1)"/>
-          <rect x="148" y="162" width="104" height="104" fill="#0D1420" stroke="#FFB340"/>
-          <text x="200" y="182" fill="#FFB340" font-size="10" font-family="IBM Plex Mono" text-anchor="middle">RECONCILE</text>
+          <line x1="102" y1="59" x2="145" y2="35" stroke="#49C4DE" stroke-width="1.2" marker-end="url(#a1)"/>
+          <line x1="102" y1="59" x2="145" y2="77" stroke="#49C4DE" stroke-width="1.2" marker-end="url(#a1)"/>
+          <line x1="102" y1="59" x2="145" y2="118" stroke="#49C4DE" stroke-width="1.2" marker-end="url(#a1)"/>
+          <rect x="148" y="162" width="104" height="104" fill="#0D1420" stroke="#E0A355"/>
+          <text x="200" y="182" fill="#E0A355" font-size="10" font-family="IBM Plex Mono" text-anchor="middle">RECONCILE</text>
           <g font-size="9.5" font-family="IBM Plex Mono" fill="#C4D3E5" text-anchor="middle">
             <text x="200" y="202">row counts</text><text x="200" y="219">byte counts</text><text x="200" y="236">content digest</text><text x="200" y="253">hold + retention</text>
           </g>
-          <line x1="200" y1="140" x2="200" y2="159" stroke="#FFB340" stroke-width="1.4" marker-end="url(#a2)"/>
-          <line x1="104" y1="136" x2="104" y2="214" stroke="#FFB340" stroke-width="1" stroke-dasharray="2 3"/>
-          <line x1="104" y1="214" x2="145" y2="214" stroke="#FFB340" stroke-width="1" stroke-dasharray="2 3" marker-end="url(#a2)"/>
+          <line x1="200" y1="140" x2="200" y2="159" stroke="#E0A355" stroke-width="1.4" marker-end="url(#a2)"/>
+          <line x1="104" y1="136" x2="104" y2="214" stroke="#E0A355" stroke-width="1" stroke-dasharray="2 3"/>
+          <line x1="104" y1="214" x2="145" y2="214" stroke="#E0A355" stroke-width="1" stroke-dasharray="2 3" marker-end="url(#a2)"/>
           <rect x="298" y="104" width="136" height="80" fill="#16202E" stroke="#3DDC97"/>
           <text x="366" y="133" fill="#F4F8FC" font-size="11.5" font-family="IBM Plex Sans" text-anchor="middle">Accepted target</text>
           <text x="366" y="152" fill="#3DDC97" font-size="9.5" font-family="IBM Plex Mono" text-anchor="middle">verified 100%</text>
@@ -367,28 +367,28 @@ svg{max-width:100%}
           <text x="63" y="47" fill="#90A4BD" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">mixed sensitivity</text>
           <path d="M63,56 L63,74" stroke="#90A4BD" stroke-width="1.3"/>
           <path d="M63,74 L24,74 L24,92" stroke="#FF6B81" stroke-width="1.3"/>
-          <path d="M63,74 L140,74 L140,92" stroke="#35D6F5" stroke-width="1.3" marker-end="url(#a1)"/>
+          <path d="M63,74 L140,74 L140,92" stroke="#49C4DE" stroke-width="1.3" marker-end="url(#a1)"/>
           <rect x="8" y="94" width="94" height="56" fill="#1C1322" stroke="#FF6B81"/>
           <text x="55" y="114" fill="#FF6B81" font-size="9.5" font-family="IBM Plex Mono" text-anchor="middle">CID</text>
           <text x="55" y="130" fill="#C4D3E5" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">never reaches</text>
           <text x="55" y="143" fill="#C4D3E5" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">the model</text>
-          <rect x="98" y="94" width="84" height="56" fill="#0D1420" stroke="#35D6F5"/>
-          <text x="140" y="114" fill="#35D6F5" font-size="9.5" font-family="IBM Plex Mono" text-anchor="middle">NON-CID</text>
+          <rect x="98" y="94" width="84" height="56" fill="#0D1420" stroke="#49C4DE"/>
+          <text x="140" y="114" fill="#49C4DE" font-size="9.5" font-family="IBM Plex Mono" text-anchor="middle">NON-CID</text>
           <text x="140" y="132" fill="#C4D3E5" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">cleared for</text>
           <text x="140" y="144" fill="#C4D3E5" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">processing</text>
-          <path d="M182,122 L208,122" stroke="#35D6F5" stroke-width="1.4" marker-end="url(#a1)"/>
-          <rect x="212" y="84" width="112" height="76" fill="#0D1420" stroke="#FFB340" stroke-width="1.5"/>
-          <text x="268" y="104" fill="#FFB340" font-size="10" font-family="IBM Plex Mono" text-anchor="middle">GOVERNED AGENT</text>
+          <path d="M182,122 L208,122" stroke="#49C4DE" stroke-width="1.4" marker-end="url(#a1)"/>
+          <rect x="212" y="84" width="112" height="76" fill="#0D1420" stroke="#E0A355" stroke-width="1.5"/>
+          <text x="268" y="104" fill="#E0A355" font-size="10" font-family="IBM Plex Mono" text-anchor="middle">GOVERNED AGENT</text>
           <g font-size="9" font-family="IBM Plex Mono" fill="#C4D3E5" text-anchor="middle">
             <text x="268" y="122">business rules</text><text x="268" y="136">quality criteria</text><text x="268" y="150">confidence threshold</text>
           </g>
           <path d="M324,104 L354,104" stroke="#3DDC97" stroke-width="1.4" marker-end="url(#a1)"/>
-          <path d="M324,142 L354,142" stroke="#FFB340" stroke-width="1.4" marker-end="url(#a2)"/>
+          <path d="M324,142 L354,142" stroke="#E0A355" stroke-width="1.4" marker-end="url(#a2)"/>
           <rect x="358" y="82" width="76" height="44" fill="#16202E" stroke="#3DDC97"/>
           <text x="396" y="100" fill="#3DDC97" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">PASS</text>
           <text x="396" y="115" fill="#C4D3E5" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">auto-actioned</text>
-          <rect x="358" y="130" width="76" height="52" fill="#16202E" stroke="#FFB340"/>
-          <text x="396" y="148" fill="#FFB340" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">UNCERTAIN</text>
+          <rect x="358" y="130" width="76" height="52" fill="#16202E" stroke="#E0A355"/>
+          <text x="396" y="148" fill="#E0A355" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">UNCERTAIN</text>
           <text x="396" y="163" fill="#C4D3E5" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">named analyst</text>
           <text x="396" y="176" fill="#C4D3E5" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">decides</text>
           <rect x="98" y="212" width="336" height="40" fill="#060A12" stroke="#1F2E42" stroke-dasharray="3 3"/>
@@ -423,22 +423,22 @@ svg{max-width:100%}
           <g font-size="9.5" font-family="IBM Plex Mono" fill="#90A4BD" text-anchor="middle">
             <text x="67" y="102">on-premise</text><text x="67" y="120">decades of records</text><text x="67" y="138">schema drift</text><text x="67" y="156">no headroom</text>
           </g>
-          <path d="M132,105 L172,105" stroke="#FFB340" stroke-width="1.6" marker-end="url(#a2)"/>
-          <rect x="178" y="16" width="118" height="42" fill="#0D1420" stroke="#FFB340"/>
-          <text x="237" y="33" fill="#FFB340" font-size="9.5" font-family="IBM Plex Mono" text-anchor="middle">OPEN FORMAT</text>
+          <path d="M132,105 L172,105" stroke="#E0A355" stroke-width="1.6" marker-end="url(#a2)"/>
+          <rect x="178" y="16" width="118" height="42" fill="#0D1420" stroke="#E0A355"/>
+          <text x="237" y="33" fill="#E0A355" font-size="9.5" font-family="IBM Plex Mono" text-anchor="middle">OPEN FORMAT</text>
           <text x="237" y="48" fill="#C4D3E5" font-size="9.5" font-family="IBM Plex Mono" text-anchor="middle">readable in yr 10</text>
-          <rect x="178" y="66" width="118" height="42" fill="#0D1420" stroke="#FFB340"/>
-          <text x="237" y="83" fill="#FFB340" font-size="9.5" font-family="IBM Plex Mono" text-anchor="middle">SCHEMA MAP</text>
+          <rect x="178" y="66" width="118" height="42" fill="#0D1420" stroke="#E0A355"/>
+          <text x="237" y="83" fill="#E0A355" font-size="9.5" font-family="IBM Plex Mono" text-anchor="middle">SCHEMA MAP</text>
           <text x="237" y="98" fill="#C4D3E5" font-size="9.5" font-family="IBM Plex Mono" text-anchor="middle">version per era</text>
-          <rect x="178" y="116" width="118" height="42" fill="#0D1420" stroke="#FFB340"/>
-          <text x="237" y="133" fill="#FFB340" font-size="9.5" font-family="IBM Plex Mono" text-anchor="middle">IMMUTABILITY</text>
+          <rect x="178" y="116" width="118" height="42" fill="#0D1420" stroke="#E0A355"/>
+          <text x="237" y="133" fill="#E0A355" font-size="9.5" font-family="IBM Plex Mono" text-anchor="middle">IMMUTABILITY</text>
           <text x="237" y="148" fill="#C4D3E5" font-size="9.5" font-family="IBM Plex Mono" text-anchor="middle">WORM + hold</text>
           <rect x="178" y="166" width="118" height="42" fill="#0D1420" stroke="#3DDC97"/>
           <text x="237" y="183" fill="#3DDC97" font-size="9.5" font-family="IBM Plex Mono" text-anchor="middle">RETRIEVAL TEST</text>
           <text x="237" y="198" fill="#C4D3E5" font-size="9.5" font-family="IBM Plex Mono" text-anchor="middle">before shutdown</text>
-          <path d="M302,112 L336,112" stroke="#35D6F5" stroke-width="1.6" marker-end="url(#a1)"/>
-          <rect x="342" y="62" width="92" height="100" fill="#16202E" stroke="#35D6F5"/>
-          <text x="388" y="88" fill="#35D6F5" font-size="9.5" font-family="IBM Plex Mono" text-anchor="middle">CLOUD</text>
+          <path d="M302,112 L336,112" stroke="#49C4DE" stroke-width="1.6" marker-end="url(#a1)"/>
+          <rect x="342" y="62" width="92" height="100" fill="#16202E" stroke="#49C4DE"/>
+          <text x="388" y="88" fill="#49C4DE" font-size="9.5" font-family="IBM Plex Mono" text-anchor="middle">CLOUD</text>
           <text x="388" y="110" fill="#F4F8FC" font-size="11.5" font-family="IBM Plex Sans" text-anchor="middle">Azure +</text>
           <text x="388" y="126" fill="#F4F8FC" font-size="11.5" font-family="IBM Plex Sans" text-anchor="middle">Databricks</text>
           <text x="388" y="146" fill="#90A4BD" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">tiered by SLA</text>
@@ -467,7 +467,7 @@ svg{max-width:100%}
 .who2 i{display:block;font-style:normal;color:var(--dim);letter-spacing:.04em}
 .card h3{font-size:clamp(17px,2.1vw,22px);font-weight:600;line-height:1.3;transition:color .2s}
 .card .one{margin:7px 0 0;color:var(--dim);font-size:14.5px;line-height:1.5;max-width:62ch}
-.card .fig{font-family:'Archivo',Helvetica,Arial,sans-serif;font-weight:800;font-size:19px;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#4F80FF;white-space:nowrap;text-align:right}
+.card .fig{font-family:'Archivo',Helvetica,Arial,sans-serif;font-weight:800;font-size:20px;color:var(--text);white-space:nowrap;text-align:right}
 .card .fig small{display:block;font-family:'IBM Plex Mono';font-size:10px;font-weight:400;letter-spacing:.1em;color:var(--dim);-webkit-text-fill-color:var(--dim);margin-top:5px}
 .card .open{font-family:'IBM Plex Mono';font-size:11px;letter-spacing:.1em;color:var(--cyan);margin-top:9px;display:inline-block}
 .card[open] .open{display:none}
@@ -477,7 +477,7 @@ svg{max-width:100%}
 .det dd{margin:6px 0 0;color:var(--body);font-size:15.5px;line-height:1.55}
 .det dd b{color:var(--text);font-weight:600}
 .det dl{margin:0}
-.out{margin-top:18px;padding:13px 16px;background:linear-gradient(90deg,#4F80FF14,transparent);border-left:3px solid var(--blue);font-size:15px}
+.out{margin-top:18px;padding:13px 16px;background:var(--surface);border-left:2px solid var(--cyan);font-size:15px}
 .viz{background:var(--surface);border:1px solid var(--line);padding:18px}
 .viz figcaption{font-size:11.5px;color:var(--dim);margin-top:12px;line-height:1.5}
 
@@ -491,10 +491,10 @@ svg{max-width:100%}
 </div></div>
 <section class="sec"><div class="wrap">
   <div class="abbband"><div class="abbgrid">
-    <div class="c" style="background:var(--surface);padding:20px"><b style="font-family:Archivo,sans-serif;font-weight:800;font-size:30px;display:block;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">5</b><span style="display:block;margin-top:8px;font-size:12px;color:var(--dim)">Production-line systems integrated</span></div>
-    <div class="c" style="background:var(--surface);padding:20px"><b style="font-family:Archivo,sans-serif;font-weight:800;font-size:30px;display:block;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">15</b><span style="display:block;margin-top:8px;font-size:12px;color:var(--dim)">Production servers supported</span></div>
-    <div class="c" style="background:var(--surface);padding:20px"><b style="font-family:Archivo,sans-serif;font-weight:800;font-size:30px;display:block;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">40%</b><span style="display:block;margin-top:8px;font-size:12px;color:var(--dim)">Faster reporting after query tuning</span></div>
-    <div class="c" style="background:var(--surface);padding:20px"><b style="font-family:Archivo,sans-serif;font-weight:800;font-size:30px;display:block;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">$90K</b><span style="display:block;margin-top:8px;font-size:12px;color:var(--dim)">Saved annually from fewer incidents</span></div>
+    <div class="c" style="background:var(--surface);padding:20px"><b style="font-family:Archivo,sans-serif;font-weight:800;font-size:30px;display:block;color:var(--text)">5</b><span style="display:block;margin-top:8px;font-size:12px;color:var(--dim)">Production-line systems integrated</span></div>
+    <div class="c" style="background:var(--surface);padding:20px"><b style="font-family:Archivo,sans-serif;font-weight:800;font-size:30px;display:block;color:var(--text)">15</b><span style="display:block;margin-top:8px;font-size:12px;color:var(--dim)">Production servers supported</span></div>
+    <div class="c" style="background:var(--surface);padding:20px"><b style="font-family:Archivo,sans-serif;font-weight:800;font-size:30px;display:block;color:var(--text)">40%</b><span style="display:block;margin-top:8px;font-size:12px;color:var(--dim)">Faster reporting after query tuning</span></div>
+    <div class="c" style="background:var(--surface);padding:20px"><b style="font-family:Archivo,sans-serif;font-weight:800;font-size:30px;display:block;color:var(--text)">$90K</b><span style="display:block;margin-top:8px;font-size:12px;color:var(--dim)">Saved annually from fewer incidents</span></div>
   </div></div>
 </div></section>
 <section class="sec" style="border-bottom:none"><div class="wrap">
@@ -519,19 +519,19 @@ svg{max-width:100%}
           <rect x="6" y="100" width="104" height="66" fill="#16202E" stroke="#1F2E42"/>
           <text x="58" y="126" fill="#F4F8FC" font-size="11.5" font-family="IBM Plex Sans" text-anchor="middle">Engineering</text>
           <text x="58" y="144" fill="#90A4BD" font-size="9.5" font-family="IBM Plex Mono" text-anchor="middle">authors the BOM</text>
-          <path d="M110,133 L140,133" stroke="#FFB340" stroke-width="1.5" marker-end="url(#a2)"/>
-          <rect x="144" y="86" width="116" height="94" fill="#0D1420" stroke="#FFB340" stroke-width="1.5"/>
-          <text x="202" y="108" fill="#FFB340" font-size="10" font-family="IBM Plex Mono" text-anchor="middle">TEAMCENTER PLM</text>
+          <path d="M110,133 L140,133" stroke="#E0A355" stroke-width="1.5" marker-end="url(#a2)"/>
+          <rect x="144" y="86" width="116" height="94" fill="#0D1420" stroke="#E0A355" stroke-width="1.5"/>
+          <text x="202" y="108" fill="#E0A355" font-size="10" font-family="IBM Plex Mono" text-anchor="middle">TEAMCENTER PLM</text>
           <g font-size="9.5" font-family="IBM Plex Mono" fill="#C4D3E5" text-anchor="middle">
             <text x="202" y="128">BOM structure</text><text x="202" y="144">workflow states</text><text x="202" y="160">= the contract</text>
           </g>
-          <path d="M260,104 L300,70" stroke="#35D6F5" stroke-width="1.3" marker-end="url(#a1)"/>
-          <path d="M260,133 L300,133" stroke="#35D6F5" stroke-width="1.3" marker-end="url(#a1)"/>
-          <path d="M260,162 L300,196" stroke="#35D6F5" stroke-width="1.3" marker-end="url(#a1)"/>
-          <rect x="304" y="44" width="130" height="46" fill="#16202E" stroke="#35D6F5"/>
+          <path d="M260,104 L300,70" stroke="#49C4DE" stroke-width="1.3" marker-end="url(#a1)"/>
+          <path d="M260,133 L300,133" stroke="#49C4DE" stroke-width="1.3" marker-end="url(#a1)"/>
+          <path d="M260,162 L300,196" stroke="#49C4DE" stroke-width="1.3" marker-end="url(#a1)"/>
+          <rect x="304" y="44" width="130" height="46" fill="#16202E" stroke="#49C4DE"/>
           <text x="369" y="64" fill="#F4F8FC" font-size="11" font-family="IBM Plex Sans" text-anchor="middle">SAP ERP</text>
           <text x="369" y="80" fill="#90A4BD" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">procurement</text>
-          <rect x="304" y="110" width="130" height="46" fill="#16202E" stroke="#35D6F5"/>
+          <rect x="304" y="110" width="130" height="46" fill="#16202E" stroke="#49C4DE"/>
           <text x="369" y="130" fill="#F4F8FC" font-size="11" font-family="IBM Plex Sans" text-anchor="middle">AutoCAD</text>
           <text x="369" y="146" fill="#90A4BD" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">shop floor</text>
           <rect x="304" y="176" width="130" height="58" fill="#16202E" stroke="#3DDC97"/>
@@ -557,7 +557,7 @@ svg{max-width:100%}
 .who2 i{display:block;font-style:normal;color:var(--dim);letter-spacing:.04em}
 .card h3{font-size:clamp(17px,2.1vw,22px);font-weight:600;line-height:1.3;transition:color .2s}
 .card .one{margin:7px 0 0;color:var(--dim);font-size:14.5px;line-height:1.5;max-width:62ch}
-.card .fig{font-family:'Archivo',Helvetica,Arial,sans-serif;font-weight:800;font-size:19px;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#4F80FF;white-space:nowrap;text-align:right}
+.card .fig{font-family:'Archivo',Helvetica,Arial,sans-serif;font-weight:800;font-size:20px;color:var(--text);white-space:nowrap;text-align:right}
 .card .fig small{display:block;font-family:'IBM Plex Mono';font-size:10px;font-weight:400;letter-spacing:.1em;color:var(--dim);-webkit-text-fill-color:var(--dim);margin-top:5px}
 .card .open{font-family:'IBM Plex Mono';font-size:11px;letter-spacing:.1em;color:var(--cyan);margin-top:9px;display:inline-block}
 .card[open] .open{display:none}
@@ -567,7 +567,7 @@ svg{max-width:100%}
 .det dd{margin:6px 0 0;color:var(--body);font-size:15.5px;line-height:1.55}
 .det dd b{color:var(--text);font-weight:600}
 .det dl{margin:0}
-.out{margin-top:18px;padding:13px 16px;background:linear-gradient(90deg,#4F80FF14,transparent);border-left:3px solid var(--blue);font-size:15px}
+.out{margin-top:18px;padding:13px 16px;background:var(--surface);border-left:2px solid var(--cyan);font-size:15px}
 .viz{background:var(--surface);border:1px solid var(--line);padding:18px}
 .viz figcaption{font-size:11.5px;color:var(--dim);margin-top:12px;line-height:1.5}
 
@@ -781,11 +781,11 @@ svg{max-width:100%}
 @media(max-width:860px){.fb .wrap{grid-template-columns:1fr;gap:30px}.fbrow{grid-template-columns:1fr}}
 .end .wrap{padding:84px 24px}
 .end h2{font-size:clamp(30px,5vw,52px);font-weight:800;max-width:22ch;line-height:1.05}
-.end h2 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#4F80FF}
+.end h2 span{color:var(--cyan)}
 .end p{color:var(--dim);max-width:54ch;margin:22px 0 34px;font-size:17px}
 
 .end h2{font-size:clamp(26px,4.4vw,44px);font-weight:800;max-width:22ch;line-height:1.05}
-.end h2 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#4F80FF}
+.end h2 span{color:var(--cyan)}
 .end p{color:var(--dim);max-width:54ch;margin:18px 0 28px;font-size:16.5px}
 </style>
 <div class="pagehd"><div class="wrap">
